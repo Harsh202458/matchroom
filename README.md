@@ -106,8 +106,8 @@ The rate limits are kept in memory by each server instance, which discourages ca
 The app needs Node.js 20 or newer. The tests need 22.6 or newer.
 
 ```bash
-git clone https://github.com/Harsh202458/agentic-dating.git
-cd agentic-dating/frontend
+git clone https://github.com/Harsh202458/matchroom.git
+cd matchroom/frontend
 npm install
 npm run dev          # http://localhost:3000
 ```
