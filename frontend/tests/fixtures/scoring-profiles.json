@@ -1,0 +1,1478 @@
+[
+  {
+    "id": 1,
+    "name": "Elliot Marsh",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/1.jpg",
+    "headline": "Runs three small software tools from wherever he is living",
+    "location": "Lisbon, Portugal",
+    "needs": [
+      "Total location independence",
+      "Appreciation for minimalist building",
+      "Low drama communication",
+      "Deep intellectual curiosity"
+    ],
+    "hobbies": [
+      "Weekend side projects",
+      "Paddleboarding",
+      "Making synth music",
+      "Coffee hunting",
+      "Urban cycling"
+    ],
+    "interests": [
+      "Slow travel",
+      "Photo editing software",
+      "Small software businesses",
+      "Macroeconomics",
+      "Living with less"
+    ],
+    "personality": [
+      "Hyper-autonomous",
+      "Pragmatic",
+      "Unapologetic builder",
+      "Minimalist",
+      "Direct"
+    ],
+    "values": [
+      "Freedom over status",
+      "Speed of execution",
+      "Transparency",
+      "Simplicity"
+    ],
+    "dealbreakers": [
+      "Corporate bureaucracy mindsets",
+      "Neediness / clinginess",
+      "Reluctance to travel spontaneously"
+    ],
+    "loveLanguage": "Quality Time & Freedom",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 10,
+      "social": 6,
+      "intellectual": 9,
+      "creativity": 9
+    },
+    "summary": "Elliot left a big office job to run a handful of tiny software tools on his own. He lives out of one bag, moves with the seasons and is looking for someone who likes a plan that can change.",
+    "agentVoice": "I own one suitcase and four good shirts. Tell me where we're having breakfast next month.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 2,
+    "name": "Dr. Mateo Rivas",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/2.jpg",
+    "headline": "Sleep doctor and early-morning trail runner",
+    "location": "Denver, USA",
+    "needs": [
+      "A steady sleep routine",
+      "Someone who looks after their health",
+      "Deep psychological honesty",
+      "Peaceful home sanctuary"
+    ],
+    "hobbies": [
+      "Sunrise walks",
+      "Trail running",
+      "Lake swimming",
+      "Walking in nature",
+      "Reading medical history"
+    ],
+    "interests": [
+      "The science of learning",
+      "How habits form",
+      "Sleep science",
+      "Staying calm under pressure",
+      "Healthy ageing"
+    ],
+    "personality": [
+      "Disciplined",
+      "Intense",
+      "Methodical",
+      "Nurturing mentor",
+      "Hyper-articulate"
+    ],
+    "values": [
+      "Scientific rigor",
+      "Self-mastery",
+      "Evidence over hype",
+      "Dedication to health"
+    ],
+    "dealbreakers": [
+      "Late night screen addiction",
+      "Unwillingness to exercise",
+      "Superficial small talk",
+      "Emotional volatility"
+    ],
+    "loveLanguage": "Acts of Service & Physical Touch",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 6,
+      "intellectual": 10,
+      "creativity": 7
+    },
+    "summary": "Mateo runs a sleep clinic and is in bed by ten himself. He is steady, a little intense about routine, and hopes to meet someone who enjoys quiet mornings as much as he does.",
+    "agentVoice": "I'll make the coffee if you come and see the sunrise with me first.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 3,
+    "name": "Adrian Vale",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/3.jpg",
+    "headline": "Robotics engineer who reads novels until 2 AM",
+    "location": "Edinburgh, Scotland",
+    "needs": [
+      "Sincerity without irony",
+      "Patience for very long conversations",
+      "A shared love of music",
+      "Quiet introspection"
+    ],
+    "hobbies": [
+      "Judo",
+      "Classical guitar",
+      "Reading long novels",
+      "Long solo distance runs",
+      "Building small robots"
+    ],
+    "interests": [
+      "Helpful robots",
+      "Space exploration",
+      "Philosophy of consciousness",
+      "Robotics",
+      "Human empathy"
+    ],
+    "personality": [
+      "Deeply earnest",
+      "Melancholic romantic",
+      "Tenacious",
+      "Introspective",
+      "Gentle"
+    ],
+    "values": [
+      "Love without conditions",
+      "Truth-seeking",
+      "Kindness under pressure",
+      "Intellectual humility"
+    ],
+    "dealbreakers": [
+      "Cynicism about humanity",
+      "Materialistic obsession",
+      "Mocking earnest emotion"
+    ],
+    "loveLanguage": "Words of Affirmation & Deep Conversations",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 8,
+      "social": 5,
+      "intellectual": 10,
+      "creativity": 8
+    },
+    "summary": "Adrian builds small robots that help in hospitals and plays classical guitar badly but often. He is earnest, shy at first, and would rather have one long conversation than ten short ones.",
+    "agentVoice": "I ask big questions far too early. You can answer the easy ones first.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 4,
+    "name": "Frank Delaney",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/4.jpg",
+    "headline": "Former ad man who now runs a neighbourhood market",
+    "location": "Brooklyn, USA",
+    "needs": [
+      "Emotional stamina to match boundless energy",
+      "Shared passion for building & community",
+      "Zero patience for complaining",
+      "Family first devotion"
+    ],
+    "hobbies": [
+      "Trading vintage records",
+      "Flea market hunting",
+      "Cheering for losing teams",
+      "Wine tasting",
+      "Coaching young shop owners"
+    ],
+    "interests": [
+      "Consumer culture",
+      "Local small businesses",
+      "Advertising history",
+      "Parenting with empathy",
+      "Pop culture"
+    ],
+    "personality": [
+      "Electric",
+      "Hyper-empathetic",
+      "Relentless",
+      "Candid",
+      "Grounded"
+    ],
+    "values": [
+      "Patience with big goals",
+      "Empathy first",
+      "Gratitude",
+      "No entitlement"
+    ],
+    "dealbreakers": [
+      "Entitlement and complaining",
+      "Pessimism",
+      "Disrespect towards working class people"
+    ],
+    "loveLanguage": "Words of Affirmation & Acts of Service",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 8,
+      "social": 10,
+      "intellectual": 8,
+      "creativity": 9
+    },
+    "summary": "Frank spent thirty years writing adverts before opening a market where he knows every stallholder by name. He is loud, generous and at his best with a crowd around the table.",
+    "agentVoice": "Skip the fancy dinner. Meet me at the flea market with five dollars and a good story.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 5,
+    "name": "Julian Ashford",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/5.jpg",
+    "headline": "Restaurant critic and Saturday-night tango dancer",
+    "location": "Buenos Aires, Argentina",
+    "needs": [
+      "Respect for phone-free weekends",
+      "Adventurous culinary openness",
+      "A cool head under stress",
+      "Intellectual curiosity across diverse domains"
+    ],
+    "hobbies": [
+      "Archery",
+      "Tango dancing",
+      "Tea tasting",
+      "Rowing",
+      "Rare book collecting"
+    ],
+    "interests": [
+      "Fermentation and baking science",
+      "Ancient philosophy",
+      "Learning languages",
+      "Regional cooking",
+      "Backing small businesses"
+    ],
+    "personality": [
+      "Analytical experimenter",
+      "Stoic",
+      "Deeply reflective",
+      "Playfully skeptical",
+      "Generous host"
+    ],
+    "values": [
+      "Self-awareness",
+      "Doing less, better",
+      "Peace of mind",
+      "Intellectual honesty"
+    ],
+    "dealbreakers": [
+      "Chaos created by poor boundaries",
+      "Resistance to trying novel foods/experiences",
+      "Dogmatic thinking"
+    ],
+    "loveLanguage": "Quality Time & Shared Discovery",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 9,
+      "social": 6,
+      "intellectual": 10,
+      "creativity": 8
+    },
+    "summary": "Julian writes about food for a living and treats every meal as a small experiment. He is thoughtful and precise, and turns his phone off every weekend.",
+    "agentVoice": "Let's order the dish neither of us can pronounce.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 6,
+    "name": "Finn Calloway",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/6.jpg",
+    "headline": "Junior doctor and part-owner of a board game café",
+    "location": "Bristol, England",
+    "needs": [
+      "Playful daily enthusiasm",
+      "Openness to planning the fun",
+      "Shared enjoyment of cozy cafes and books",
+      "Emotional validation and humor"
+    ],
+    "hobbies": [
+      "Board games",
+      "Piano improv",
+      "Reading non-fiction",
+      "Specialty coffee brewing",
+      "Casual video gaming"
+    ],
+    "interests": [
+      "Making work feel lighter",
+      "Running a café",
+      "Behavioral economics",
+      "Psychology of happiness",
+      "Colour-coded planners"
+    ],
+    "personality": [
+      "Warmly nerdy",
+      "Incurably cheerful",
+      "Curious",
+      "Vulnerable",
+      "Reflective"
+    ],
+    "values": [
+      "Joy in small things",
+      "Continual learning",
+      "Honest self-expression",
+      "Playfulness"
+    ],
+    "dealbreakers": [
+      "Chronically cynical attitudes",
+      "Mocking healthy ambition",
+      "Refusal to communicate emotions"
+    ],
+    "loveLanguage": "Words of Affirmation & Quality Time",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 7,
+      "social": 8,
+      "intellectual": 9,
+      "creativity": 9
+    },
+    "summary": "Finn splits his week between hospital shifts and the board game café he opened with two friends. He is cheerful, curious and competitive only about very silly things.",
+    "agentVoice": "I will let you win once. After that you're on your own.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 7,
+    "name": "Luca Ferrante",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/7.jpg",
+    "headline": "Financial planner, home cook and dad of one",
+    "location": "Chicago, USA",
+    "needs": [
+      "Deep devotion to family",
+      "Appreciation for simple daily habits",
+      "Shared commitment to emotional and physical health",
+      "Mutual cheering for big dreams"
+    ],
+    "hobbies": [
+      "Morning workouts with his son",
+      "Cooking Sunday dinners",
+      "Writing long letters",
+      "Baseball statistics",
+      "Walking by the lake"
+    ],
+    "interests": [
+      "What makes a good life",
+      "Small daily habits",
+      "Psychology of good decisions",
+      "Fatherhood",
+      "Backing small businesses"
+    ],
+    "personality": [
+      "Wholesome",
+      "Disciplined",
+      "Supportive",
+      "Optimistic",
+      "Clear thinker"
+    ],
+    "values": [
+      "Family above career",
+      "Consistency",
+      "Integrity",
+      "Humility"
+    ],
+    "dealbreakers": [
+      "Workaholism that sacrifices family",
+      "Superficial status signaling",
+      "Dishonesty"
+    ],
+    "loveLanguage": "Quality Time & Physical Touch",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 7,
+      "social": 7,
+      "intellectual": 9,
+      "creativity": 8
+    },
+    "summary": "Luca helps families sort out their money and closes his laptop at five, because his son expects dinner. He wants a partner who thinks an ordinary Sunday can be the best day of the week.",
+    "agentVoice": "My idea of rich is a long table and nobody checking the time.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 8,
+    "name": "Jonas Lindqvist",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/8.jpg",
+    "headline": "Engineer at a climate start-up, women's football superfan",
+    "location": "Malmö, Sweden",
+    "needs": [
+      "Proud celebration of women's leadership",
+      "Supportive partnership with zero ego jealousy",
+      "Shared love for sports & gaming",
+      "Playful family warmth"
+    ],
+    "hobbies": [
+      "Making elaborate waffles",
+      "Collecting comic books",
+      "Watching women's football",
+      "Cooking backyard barbecues",
+      "Gaming on PC"
+    ],
+    "interests": [
+      "Climate technology",
+      "Women's sport",
+      "Shared parenting",
+      "Online communities",
+      "Old comics"
+    ],
+    "personality": [
+      "Enthusiastic cheerleader",
+      "Big-hearted",
+      "Playful",
+      "Steadfast",
+      "Visionary"
+    ],
+    "values": [
+      "Egalitarian partnership",
+      "Being the loudest supporter in the room",
+      "Creativity",
+      "Patience"
+    ],
+    "dealbreakers": [
+      "Fragile male ego",
+      "Disinterest in social impact",
+      "Coldness toward family"
+    ],
+    "loveLanguage": "Acts of Service & Words of Affirmation",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 8,
+      "social": 8,
+      "intellectual": 9,
+      "creativity": 9
+    },
+    "summary": "Jonas designs heat pumps by day and has not missed a home match in four years. He is playful, loyal and happiest when someone he loves is the one getting the applause.",
+    "agentVoice": "I'll be the one in the stands with the embarrassing sign. It will have your name on it.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 9,
+    "name": "Elias Haddad",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/9.jpg",
+    "headline": "Physics teacher with a very quiet garden",
+    "location": "Porto, Portugal",
+    "needs": [
+      "Effortless peace of mind",
+      "High intellectual resonance with minimal small talk",
+      "Freedom from social drama",
+      "Mutual love for stillness and meditation"
+    ],
+    "hobbies": [
+      "Reading science & philosophy",
+      "Solo long walks in silence",
+      "Yoga & meditation",
+      "Studying physics",
+      "Sipping herbal tea in gardens"
+    ],
+    "interests": [
+      "First-principles thinking",
+      "The history of science",
+      "Eastern philosophy",
+      "Codes and puzzles",
+      "Quantum mechanics"
+    ],
+    "personality": [
+      "Sovereign",
+      "Zen-like",
+      "Bluntly truthful",
+      "Calm",
+      "Profoundly independent"
+    ],
+    "values": [
+      "Peace over excitement",
+      "Room to think",
+      "Truth above consensus",
+      "Self-honesty"
+    ],
+    "dealbreakers": [
+      "Desire for social climbing",
+      "Emotional neediness",
+      "Inability to sit in silence comfortably"
+    ],
+    "loveLanguage": "Quality Time & Physical Presence",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 6,
+      "social": 4,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Elias teaches physics to teenagers and recovers in his garden. He says little, means all of it, and is looking for someone who finds silence comfortable.",
+    "agentVoice": "If we can sit on a bench for an hour and say nothing, I think we'll be fine.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 10,
+    "name": "Sam Whitlock",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/10.jpg",
+    "headline": "Repairs old radios, sends photos of them instead of himself",
+    "location": "Portland, USA",
+    "needs": [
+      "Curiosity about how things and people work",
+      "Warm empathetic dialogue",
+      "Appreciation for good food and craft cocktails",
+      "Grounded work-life rhythm"
+    ],
+    "hobbies": [
+      "Hiking quiet trails",
+      "Exploring natural wine bars",
+      "Cooking Mediterranean feasts",
+      "Fixing old radios",
+      "Playing tennis"
+    ],
+    "interests": [
+      "Electronics repair",
+      "Community dynamics",
+      "Asking good questions",
+      "Good design",
+      "Culinary exploration"
+    ],
+    "personality": [
+      "Warm",
+      "Exceptionally thoughtful listener",
+      "Curious",
+      "Grounded",
+      "Kind"
+    ],
+    "values": [
+      "Craftsmanship",
+      "Radical generosity",
+      "Honesty",
+      "Equanimity"
+    ],
+    "dealbreakers": [
+      "Self-absorbed arrogance",
+      "Inability to listen to others",
+      "High neurotic drama"
+    ],
+    "loveLanguage": "Quality Time & Acts of Service",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 7,
+      "social": 7,
+      "intellectual": 9,
+      "creativity": 8
+    },
+    "summary": "Sam runs a repair shop for old radios and is camera-shy, so his profile picture is his workbench. He is a patient listener who cooks far too much food for one person.",
+    "agentVoice": "Bring me something broken. We can talk while I fix it.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 11,
+    "name": "Ethan Liang",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/11.jpg",
+    "headline": "Behavioural scientist who works out why people miss buses",
+    "location": "Singapore",
+    "needs": [
+      "Obsession with cognitive curiosity",
+      "Appreciation for behavioral economics",
+      "Fast-paced mental sparring",
+      "Emotional depth without status anxiety"
+    ],
+    "hobbies": [
+      "Studying cognitive biases",
+      "Night walks debating philosophy",
+      "Reading behavioral sociology",
+      "Mentoring students",
+      "Espresso tastings"
+    ],
+    "interests": [
+      "Why people switch habits",
+      "Evolutionary psychology",
+      "City transport",
+      "Psychology of everyday choices",
+      "Epistemology"
+    ],
+    "personality": [
+      "Enigmatic",
+      "Intensely analytical",
+      "Philosophical",
+      "Provocative",
+      "Cerebral"
+    ],
+    "values": [
+      "Curiosity as a lifestyle",
+      "Efficiency",
+      "High trust networks",
+      "Cognitive self-awareness"
+    ],
+    "dealbreakers": [
+      "Dogmatic superficial opinions",
+      "Playing victim in life",
+      "Boring mental conversations"
+    ],
+    "loveLanguage": "Deep Intellectual Debate & Quality Time",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 7,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Ethan studies how people make everyday decisions and uses it to improve public transport. He loves a friendly argument and changes his mind out loud when he loses one.",
+    "agentVoice": "Convince me I'm wrong about something. It's my favourite way to spend an evening.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 12,
+    "name": "Dante Rowe",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/12.jpg",
+    "headline": "Late-night radio host and part-time stand-up",
+    "location": "Atlanta, USA",
+    "needs": [
+      "Playful sense of humor",
+      "Support for wild brainstorming ideas",
+      "Relaxed home environment",
+      "Shared love for great storytelling"
+    ],
+    "hobbies": [
+      "Storytelling on mic",
+      "Playing basketball",
+      "Hosting friend game nights",
+      "Brainstorming terrible inventions",
+      "Traveling with family"
+    ],
+    "interests": [
+      "Stand-up comedy",
+      "Independent radio",
+      "Psychology of virality",
+      "Poker & probability",
+      "Humor in communication"
+    ],
+    "personality": [
+      "Charismatic",
+      "Hilarious",
+      "Energetic",
+      "Practical",
+      "Authentic"
+    ],
+    "values": [
+      "Unapologetic fun",
+      "Family loyalty",
+      "Optimism",
+      "High agency"
+    ],
+    "dealbreakers": [
+      "Taking oneself too seriously",
+      "Stinginess with laughter",
+      "Negative energy"
+    ],
+    "loveLanguage": "Words of Affirmation & Shared Laughs",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 8,
+      "social": 9,
+      "intellectual": 8,
+      "creativity": 10
+    },
+    "summary": "Dante talks for a living and still has stories left over. He hosts a late radio show, tries out jokes on his friends and wants someone who will tell him when one isn't funny.",
+    "agentVoice": "If you laugh at the bad jokes too, we have a real problem and a real chance.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 13,
+    "name": "Owen Castillo",
+    "gender": "male",
+    "seeking": "women",
+    "photo": "/avatars/13.jpg",
+    "headline": "Wind-farm engineer who surfs before work",
+    "location": "San Diego, USA",
+    "needs": [
+      "Steadfast long-term loyalty",
+      "Shared excitement for extreme athletic disciplines",
+      "Grounded family privacy",
+      "Support during busy project seasons"
+    ],
+    "hobbies": [
+      "Wrestling",
+      "Surfing before work",
+      "Slow barbecues",
+      "Reading ancient myths",
+      "Archery"
+    ],
+    "interests": [
+      "Wind and solar power",
+      "Virtual reality",
+      "Sports science",
+      "How bodies move",
+      "Clean energy infrastructure"
+    ],
+    "personality": [
+      "Hyper-focused",
+      "Stoic competitor",
+      "Loyal family man",
+      "Relentless executor",
+      "Analytical"
+    ],
+    "values": [
+      "Building things that last",
+      "Family loyalty",
+      "Physical & mental grit",
+      "Relentless optimism"
+    ],
+    "dealbreakers": [
+      "Breaches of trust & confidentiality",
+      "Quitting under pressure",
+      "Disloyalty to family"
+    ],
+    "loveLanguage": "Acts of Service & Quality Time",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 9,
+      "social": 7,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Owen builds wind farms, which take years, so he is good at patience. He trains hard, keeps his circle small and shows he cares by turning up early with food.",
+    "agentVoice": "I like things that take ten years to build. Coffee can be sooner.",
+    "looking_for": "women",
+    "lookingFor": "women"
+  },
+  {
+    "id": 14,
+    "name": "Hannah Whitfield",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/14.jpg",
+    "headline": "Founder of a rainwear brand that began at her kitchen table",
+    "location": "Manchester, England",
+    "needs": [
+      "Playful self-deprecating humor",
+      "Zero fear of an ambitious woman's success",
+      "Spontaneous adventure without agenda",
+      "Daily celebration of failure as a teacher"
+    ],
+    "hobbies": [
+      "Inventing silly gadgets at home",
+      "Singing show tunes in the kitchen",
+      "Road trips with friends",
+      "Collecting quirky art",
+      "Journaling doodle ideas"
+    ],
+    "interests": [
+      "Textile design",
+      "Women starting businesses",
+      "The art of selling without shame",
+      "Mindset conditioning",
+      "Philanthropy"
+    ],
+    "personality": [
+      "Hilarious",
+      "Resilient",
+      "Warm",
+      "Down-to-earth",
+      "Unstoppable"
+    ],
+    "values": [
+      "Embracing failure",
+      "Kindness as superpower",
+      "Humor in every situation",
+      "Authentic self-expression"
+    ],
+    "dealbreakers": [
+      "Men intimidated by a woman's success",
+      "Taking yourself too seriously",
+      "Cynicism about big dreams"
+    ],
+    "loveLanguage": "Words of Affirmation & Shared Laughs",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 9,
+      "social": 9,
+      "intellectual": 9,
+      "creativity": 10
+    },
+    "summary": "Hannah sewed her first raincoat at the kitchen table and has the terrible prototype framed on the wall. She is funny, stubborn and quick to celebrate a good mistake.",
+    "agentVoice": "My first ten designs leaked. Ask me about number eleven.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 15,
+    "name": "Maya Ellison",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/15.jpg",
+    "headline": "Started a free design school, windsurfs badly",
+    "location": "Perth, Australia",
+    "needs": [
+      "A shared sense of purpose",
+      "Grounded humility despite immense impact",
+      "Love for outdoor adventures",
+      "Shared vision to empower humanity"
+    ],
+    "hobbies": [
+      "Windsurfing",
+      "Traveling off the beaten path",
+      "Sketching product interfaces",
+      "Hiking coastal cliffs",
+      "Camping under the stars"
+    ],
+    "interests": [
+      "Design for everyone",
+      "Community fundraising",
+      "Educational equity",
+      "Product design systems",
+      "Sustainability"
+    ],
+    "personality": [
+      "Visionary",
+      "Grounded",
+      "Quietly tenacious",
+      "Warm",
+      "Altruistic"
+    ],
+    "values": [
+      "Being decent to people",
+      "Empowering others",
+      "Aiming high",
+      "Simplicity"
+    ],
+    "dealbreakers": [
+      "Selfish ego-driven vanity",
+      "Lack of social conscience",
+      "Arrogance in leadership"
+    ],
+    "loveLanguage": "Acts of Service & Quality Time",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 9,
+      "social": 7,
+      "intellectual": 10,
+      "creativity": 10
+    },
+    "summary": "Maya runs an evening school where anyone can learn design for free. She is calm, ambitious and happiest outdoors, and she wants a partner who is kind when nobody is watching.",
+    "agentVoice": "Dream big, be nice, bring a wetsuit.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 16,
+    "name": "Iris Moreau",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/16.jpg",
+    "headline": "Couples counsellor who acts in community theatre",
+    "location": "Lyon, France",
+    "needs": [
+      "Respect for women who go first",
+      "Emotional safety and clear communication",
+      "Shared passion for healthy relationship dynamics",
+      "Family tranquility"
+    ],
+    "hobbies": [
+      "Pilates and trail running",
+      "Cooking healthy family dinners",
+      "Decorating warm home spaces",
+      "Skiing",
+      "Reading psychology"
+    ],
+    "interests": [
+      "How couples talk",
+      "Kinder online spaces",
+      "Health technology",
+      "Fair relationships",
+      "Community theatre"
+    ],
+    "personality": [
+      "Trailblazer",
+      "Empathetic",
+      "Graceful under pressure",
+      "Determined",
+      "Heart-centered"
+    ],
+    "values": [
+      "Kindness and respect",
+      "Equality in relationships",
+      "Courage to begin",
+      "Accountability"
+    ],
+    "dealbreakers": [
+      "Passive-aggressive communication",
+      "Disrespect towards boundaries",
+      "Toxic masculinity"
+    ],
+    "loveLanguage": "Words of Affirmation & Acts of Service",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 8,
+      "social": 8,
+      "intellectual": 9,
+      "creativity": 9
+    },
+    "summary": "Iris helps couples say the thing they have been avoiding, then plays villains in the local theatre at weekends. She likes honesty, long runs and people who apologise properly.",
+    "agentVoice": "I listen all day. On our date, you're allowed to ask the questions.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 17,
+    "name": "Clara Novak",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/17.jpg",
+    "headline": "Dance teacher and advice columnist",
+    "location": "Prague, Czech Republic",
+    "needs": [
+      "High emotional resonance & spiritual depth",
+      "Belief that problems can be solved",
+      "Dancing through life with joyful energy",
+      "Honest partnership without pretense"
+    ],
+    "hobbies": [
+      "Hip hop dancing",
+      "Reading personal development",
+      "Walking in nature with her dog",
+      "Journaling in sunny spots",
+      "Hosting lively dinner conversations"
+    ],
+    "interests": [
+      "Running a dance studio",
+      "Creative intuition",
+      "Changing your mind",
+      "Holistic wellbeing",
+      "Writing"
+    ],
+    "personality": [
+      "Vibrant",
+      "Wise",
+      "Encouraging",
+      "Fierce",
+      "Humorous"
+    ],
+    "values": [
+      "There is always a way through",
+      "Integrity",
+      "Love in action",
+      "Playful joy"
+    ],
+    "dealbreakers": [
+      "Defeatist helplessness",
+      "Emotional unresponsiveness",
+      "Superficial posturing"
+    ],
+    "loveLanguage": "Words of Affirmation & Quality Time",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 8,
+      "social": 9,
+      "intellectual": 9,
+      "creativity": 10
+    },
+    "summary": "Clara teaches hip hop to complete beginners and answers readers' problems in a weekly column. She is warm, direct and convinced most things look better after a walk.",
+    "agentVoice": "There's always a way through. Usually there's a song for it too.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 18,
+    "name": "Sofia Mendes",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/18.jpg",
+    "headline": "Software safety engineer and classical pianist",
+    "location": "Montréal, Canada",
+    "needs": [
+      "Profound intellectual stimulation",
+      "Appreciation for classical music and literature",
+      "Grace under pressure",
+      "Quiet sanctuary for deep thought"
+    ],
+    "hobbies": [
+      "Playing classical piano",
+      "Reading philosophical treatises & poetry",
+      "Traveling to European historical sites",
+      "Espresso craft",
+      "Quiet contemplative walks"
+    ],
+    "interests": [
+      "Safe technology",
+      "Machine learning",
+      "Technology ethics",
+      "Physics of computation",
+      "Philosophy of mind"
+    ],
+    "personality": [
+      "Poised",
+      "Brilliantly analytical",
+      "Understated",
+      "Courageous",
+      "Gentle"
+    ],
+    "values": [
+      "Intellectual rigor",
+      "Responsibility to humanity",
+      "Elegance in design",
+      "Inner calm"
+    ],
+    "dealbreakers": [
+      "Loud attention-seeking behavior",
+      "Superficial tech hype",
+      "Intellectual dishonesty"
+    ],
+    "loveLanguage": "Quality Time & Shared Discovery",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 5,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Sofia checks that complicated software does what it promises, and plays the piano to switch off afterwards. She is private, precise and quietly very funny.",
+    "agentVoice": "I'll play you something slow. You tell me what it reminds you of.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 19,
+    "name": "Dr. Leila Farouk",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/19.jpg",
+    "headline": "Children's doctor who gardens with her parents",
+    "location": "Toronto, Canada",
+    "needs": [
+      "Human-centered compassion",
+      "Dedication to scientific exploration",
+      "Family warmth and filial respect",
+      "Patient, thoughtful dialogue"
+    ],
+    "hobbies": [
+      "Hill walking",
+      "Writing short stories",
+      "Gardening with family",
+      "Mentoring young scientists",
+      "Tea ceremonies"
+    ],
+    "interests": [
+      "Medicine with a human touch",
+      "Medical imaging",
+      "Better hospitals",
+      "Cognitive neuroscience",
+      "Ethical governance"
+    ],
+    "personality": [
+      "Warm mentor",
+      "Profound thinker",
+      "Humble pioneer",
+      "Compassionate",
+      "Steadfast"
+    ],
+    "values": [
+      "Human dignity",
+      "Scientific curiosity",
+      "Perseverance against the odds",
+      "Family devotion"
+    ],
+    "dealbreakers": [
+      "Arrogance without empathy",
+      "Short-sighted opportunism",
+      "Disrespect towards human vulnerabilities"
+    ],
+    "loveLanguage": "Acts of Service & Quality Time",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 6,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Leila reads scans at a children's hospital and spends Sundays in her parents' garden. She is gentle and determined, and looks for the same mix in other people.",
+    "agentVoice": "Be kind to waiters, patients and tomatoes. That's most of my list.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 20,
+    "name": "Tessa Lund",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/20.jpg",
+    "headline": "Illustrator and weekend badminton coach",
+    "location": "Copenhagen, Denmark",
+    "needs": [
+      "Grounded emotional stability",
+      "Safe space for vulnerability and mental health",
+      "Athletic discipline and fitness dedication",
+      "A quiet home"
+    ],
+    "hobbies": [
+      "Badminton",
+      "Meditation & restorative yoga",
+      "Organizing aesthetic home spaces",
+      "Brewing filter coffee",
+      "Baking"
+    ],
+    "interests": [
+      "Talking openly about mental health",
+      "Holistic self-care rituals",
+      "Film and illustration",
+      "Athletic conditioning",
+      "Sustainable living"
+    ],
+    "personality": [
+      "Graceful",
+      "Vulnerable",
+      "Disciplined",
+      "Warm",
+      "Resilient"
+    ],
+    "values": [
+      "Emotional authenticity",
+      "Physical and mental health",
+      "Kindness",
+      "Grounded humility"
+    ],
+    "dealbreakers": [
+      "Emotional invalidation",
+      "Superficial flashiness",
+      "Disrespect toward mental health struggles"
+    ],
+    "loveLanguage": "Quality Time & Physical Touch",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 7,
+      "intellectual": 8,
+      "creativity": 10
+    },
+    "summary": "Tessa draws picture books and coaches the under-12s at badminton. She talks openly about hard days as well as good ones, and wants somebody who can do the same.",
+    "agentVoice": "I'll draw you on the first date. You're not allowed to see it until the third.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 21,
+    "name": "Yasmin Duarte",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/21.jpg",
+    "headline": "Makes travel documentaries about street food",
+    "location": "Lisbon, Portugal",
+    "needs": [
+      "Mutual celebration of boundless ambition",
+      "Deep family devotion across cultures",
+      "Spontaneous laughter and romantic gestures",
+      "Rock-solid loyalty"
+    ],
+    "hobbies": [
+      "Hosting global family dinners",
+      "Traveling across continents",
+      "Singing and music jam sessions",
+      "Writing travel diaries",
+      "Swimming in the ocean"
+    ],
+    "interests": [
+      "Cross-cultural storytelling",
+      "Volunteering abroad",
+      "Women in film",
+      "Street food",
+      "Global music"
+    ],
+    "personality": [
+      "Dynamic",
+      "Warmly charismatic",
+      "Tenacious",
+      "Loving",
+      "Fearless"
+    ],
+    "values": [
+      "Family above all",
+      "Courage to take risks",
+      "Inclusivity",
+      "Unapologetic ambition"
+    ],
+    "dealbreakers": [
+      "Small-minded insecurity",
+      "Jealousy of a partner's success",
+      "Emotional coldness"
+    ],
+    "loveLanguage": "Words of Affirmation & Physical Touch",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 10,
+      "social": 10,
+      "intellectual": 8,
+      "creativity": 10
+    },
+    "summary": "Yasmin has filmed breakfast in thirty countries and still calls home every night. She is bold, affectionate and will always order for the table.",
+    "agentVoice": "Come hungry, and be proud of me when I get us lost.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 22,
+    "name": "Helen Andreou",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/22.jpg",
+    "headline": "Former editor who opened a seaside guesthouse",
+    "location": "Thessaloniki, Greece",
+    "needs": [
+      "Radical prioritization of sleep and wellbeing",
+      "Warmth and hospitality",
+      "Intellectual wit and political acumen",
+      "Zero tolerance for burnout glorification"
+    ],
+    "hobbies": [
+      "Sailing",
+      "Early nights",
+      "Hosting philosophical salons",
+      "Walking while phone-free",
+      "Reading poetry"
+    ],
+    "interests": [
+      "Life without burnout",
+      "Sleep science and cognitive renewal",
+      "Local newspapers",
+      "Philosophy of thriving",
+      "Local politics"
+    ],
+    "personality": [
+      "Effervescent",
+      "Wise",
+      "Warm maternal strength",
+      "Witty",
+      "Persuasive"
+    ],
+    "values": [
+      "Wellbeing as non-negotiable",
+      "Wisdom over metrics",
+      "Hospitality",
+      "Human connection"
+    ],
+    "dealbreakers": [
+      "Workaholics who brag about lack of sleep",
+      "Emotional cynicism",
+      "Neglecting health"
+    ],
+    "loveLanguage": "Acts of Service & Quality Time",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 8,
+      "social": 9,
+      "intellectual": 10,
+      "creativity": 9
+    },
+    "summary": "Helen edited a newspaper until she was too tired to enjoy it, then opened a small guesthouse by the sea. She believes in long lunches, early nights and good arguments between friends.",
+    "agentVoice": "Nobody ever told me they wished they'd slept less. Stay for lunch.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 23,
+    "name": "Paige Donovan",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/23.jpg",
+    "headline": "Teacher who runs a coding club after school",
+    "location": "Boston, USA",
+    "needs": [
+      "Equal emotional labor in partnership",
+      "Courage over polish",
+      "Shared activism for equity",
+      "Vulnerability and deep humor"
+    ],
+    "hobbies": [
+      "Running in city parks",
+      "Campaigning for better schools",
+      "Weekend baking with her kids",
+      "Reading feminist sociology",
+      "Yoga"
+    ],
+    "interests": [
+      "Teaching children to be brave",
+      "Childcare for everyone",
+      "Tech equity",
+      "Public leadership",
+      "Parenting support networks"
+    ],
+    "personality": [
+      "Courageous",
+      "Uncompromisingly authentic",
+      "Warm",
+      "Fierce advocate",
+      "Inspiring"
+    ],
+    "values": [
+      "Courage before polish",
+      "Gender equality",
+      "Community solidarity",
+      "Resilience"
+    ],
+    "dealbreakers": [
+      "Partners who expect traditional domestic servitude",
+      "Fear of failure",
+      "Indifference to social equity"
+    ],
+    "loveLanguage": "Words of Affirmation & Acts of Service",
+    "lifestyleScore": {
+      "ambition": 10,
+      "adventure": 7,
+      "social": 9,
+      "intellectual": 9,
+      "creativity": 8
+    },
+    "summary": "Paige teaches maths and runs the after-school club where pupils build slightly dangerous robots. She is fierce about fairness and laughs easily at herself.",
+    "agentVoice": "Try it, get it wrong, try again. That goes for dating too.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 24,
+    "name": "Mei Santos",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/24.jpg",
+    "headline": "Chef who tests every recipe on her neighbours",
+    "location": "Los Angeles, USA",
+    "needs": [
+      "A shared love of good food",
+      "Calm, kind disagreements",
+      "Enjoyment of cooking together",
+      "Emotional vulnerability"
+    ],
+    "hobbies": [
+      "Testing new recipes",
+      "Sauna sessions",
+      "Coastal hikes",
+      "Growing herbs",
+      "Interior curation"
+    ],
+    "interests": [
+      "Fermented foods",
+      "Seasonal eating",
+      "Healthy relationships",
+      "Artisan gastronomy",
+      "Farmers' markets"
+    ],
+    "personality": [
+      "Unapologetically curious",
+      "Earthy elegance",
+      "Warm",
+      "Direct",
+      "Adventurous"
+    ],
+    "values": [
+      "Real closeness",
+      "Bodily autonomy & wellness",
+      "Aesthetic beauty",
+      "Radical authenticity"
+    ],
+    "dealbreakers": [
+      "Refusing to try new food",
+      "Emotional cowardice",
+      "Messiness with boundaries"
+    ],
+    "loveLanguage": "Physical Touch & Quality Time",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 8,
+      "social": 8,
+      "intellectual": 8,
+      "creativity": 10
+    },
+    "summary": "Mei writes cookbooks and her whole building eats the results. She is curious and direct, and thinks cooking together tells you more than any questionnaire.",
+    "agentVoice": "I'll chop, you stir, and we'll find out everything we need to know.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  },
+  {
+    "id": 25,
+    "name": "Freya Collins",
+    "gender": "female",
+    "seeking": "men",
+    "photo": "/avatars/25.jpg",
+    "headline": "Turned a soap-making hobby into a small workshop",
+    "location": "Cork, Ireland",
+    "needs": [
+      "Grounded family first dedication",
+      "Support for a woman who runs her own business",
+      "Shared passion for healthy clean living",
+      "Fun-loving lightness and laughter"
+    ],
+    "hobbies": [
+      "Hosting outdoor family barbecues",
+      "Dance workouts with friends",
+      "Cooking big Sunday roasts",
+      "Traveling to beaches",
+      "Gardening herbs"
+    ],
+    "interests": [
+      "Handmade soap",
+      "Living with fewer chemicals",
+      "Women in leadership",
+      "Folk music",
+      "Parenting rituals"
+    ],
+    "personality": [
+      "Grounded",
+      "Hardworking",
+      "Warm motherly heart",
+      "Lighthearted",
+      "Tenacious"
+    ],
+    "values": [
+      "Health & safety for families",
+      "Honesty above all",
+      "Unpretentious warmth",
+      "Hard work"
+    ],
+    "dealbreakers": [
+      "Dishonesty or deceit",
+      "Showing off",
+      "Lack of work ethic"
+    ],
+    "loveLanguage": "Acts of Service & Physical Touch",
+    "lifestyleScore": {
+      "ambition": 9,
+      "adventure": 7,
+      "social": 8,
+      "intellectual": 8,
+      "creativity": 9
+    },
+    "summary": "Freya started making soap in her bath and now employs nine people. She works hard, has a big noisy family and wants someone who is exactly the same at home as in public.",
+    "agentVoice": "Say what you mean and help with the washing-up. I'm easy after that.",
+    "looking_for": "men",
+    "lookingFor": "men"
+  }
+]

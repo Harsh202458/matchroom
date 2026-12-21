@@ -1,31 +1,8 @@
-import React from 'react';
-import DateArenaClient from '../../date/[id1]/[id2]/DateArenaClient';
+import Chamber from '../../../components/chamber/Chamber';
 
-export const dynamicParams = true;
-
-export function generateStaticParams() {
-  return [
-    { pair: '1-14' },
-    { pair: '2-15' },
-    { pair: '3-16' },
-    { pair: '8-21' },
-    { pair: '9-18' },
-  ];
-}
-
-interface DatesPairPageProps {
-  params: Promise<{
-    pair: string;
-  }>;
-}
-
-export default async function DatesPairPage({ params }: DatesPairPageProps) {
-  const resolvedParams = await params;
-  const rawPair = resolvedParams?.pair || '1-14';
-
-  const parts = rawPair.split(/[-_]/);
-  const id1 = parts[0] || '1';
-  const id2 = parts[1] || '14';
-
-  return <DateArenaClient id1={id1} id2={id2} />;
+export default async function Page({ params }: { params: Promise<{ pair: string }> }) {
+  const { pair } = await params;
+  const [id1 = '', id2 = ''] = pair.split(/[-_]/);
+  // Keyed by pair, so every date starts from a clean state
+  return <Chamber key={`${id1}-${id2}`} id1={id1} id2={id2} />;
 }

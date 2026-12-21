@@ -2,10 +2,12 @@ import { ApifyClient } from 'apify-client';
 import fs from 'fs';
 import path from 'path';
 import { SCRAPER_CONFIG } from './config';
+import { fetchPhoto } from './photo';
+import { readInstagramItem, readLinkedInItem, type ReadResult } from './read';
 
 export function normalizeLinkedInUrl(url: string): { url: string; slug: string } {
   const trimmed = url.trim();
-  const match = trimmed.match(/linkedin\.com\/in\/([^\/\?#]+)/i);
+  const match = trimmed.match(/linkedin\.com\/in\/([^/?#]+)/i);
   const slug = match ? match[1] : trimmed.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/^linkedin\.com\/in\//, '').replace(/\/$/, '');
   return {
     url: `https://www.linkedin.com/in/${slug}/`,
@@ -15,7 +17,7 @@ export function normalizeLinkedInUrl(url: string): { url: string; slug: string }
 
 export function normalizeInstagramUrl(url: string): { url: string; username: string } {
   const trimmed = url.trim().replace(/^@/, '');
-  const match = trimmed.match(/instagram\.com\/([^\/\?#]+)/i);
+  const match = trimmed.match(/instagram\.com\/([^/?#]+)/i);
   const username = match ? match[1] : trimmed.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/^instagram\.com\//, '').replace(/\/$/, '');
   return {
     url: `https://www.instagram.com/${username}/`,
@@ -36,125 +38,53 @@ function getCacheDir(platform: 'linkedin' | 'instagram'): string {
   return dir;
 }
 
-export async function scrapeLinkedIn(inputUrl: string): Promise<any> {
-  const { url, slug } = normalizeLinkedInUrl(inputUrl);
-  if (!slug) {
-    throw new Error('Invalid LinkedIn URL format');
-  }
+/**
+ * Read one public page. `source` is "apify" or "cache" when something was really read;
+ * otherwise success is false and `reason` says why. There is no placeholder data.
+ */
+async function readPage<T extends { photoUrl?: string }>(
+  platform: 'linkedin' | 'instagram', id: string, url: string, input: Record<string, unknown>, read: (item: any) => ReadResult<T>,
+) {
+  /** What the browser gets: the picture itself instead of its short-lived link. */
+  const withPhoto = async ({ photoUrl, ...data }: T) => ({ ...data, photo: await fetchPhoto(photoUrl) });
+  const unread = (reason: string) => ({ success: false as const, source: 'unavailable' as const, reason, url });
+  if (!id) return unread('not_found');
 
-  // 1. Check local cache
-  const cacheDir = getCacheDir('linkedin');
-  const cacheFile = path.join(cacheDir, `${slug}.json`);
+  const cacheFile = path.join(getCacheDir(platform), `${id}.json`);
   if (fs.existsSync(cacheFile)) {
     try {
-      const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-      return { success: true, source: 'cache', data: cached, slug, url };
+      const cached = read(JSON.parse(fs.readFileSync(cacheFile, 'utf8')));
+      if (cached.ok) return { success: true as const, source: 'cache' as const, data: await withPhoto(cached.data), url };
     } catch {}
   }
 
   const token = process.env.APIFY_TOKEN;
-  if (!token) {
-    // Return gracefully synthesized structure if no token configured
-    const fallback = {
-      headline: 'Founder & Software Architect',
-      summary: `Public executive profile for ${slug}. Focused on high-scale systems, autonomy, and technology.`,
-      skills: ['Distributed Systems', 'Applied AI', 'Product Architecture'],
-      verified: true
-    };
-    return { success: true, source: 'synthetic', data: fallback, slug, url };
-  }
-
-  const client = new ApifyClient({ token });
+  if (!token) return unread('not_configured');
 
   try {
-    const run = await client.actor(SCRAPER_CONFIG.linkedin.actorId).call({
-      profileUrls: [url],
-    }, {
-      waitSecs: SCRAPER_CONFIG.linkedin.timeoutSecs
-    });
-
+    const client = new ApifyClient({ token });
+    const { actorId, timeoutSecs } = SCRAPER_CONFIG[platform];
+    const run = await client.actor(actorId).call(input, { waitSecs: timeoutSecs });
+    if (run.status !== 'SUCCEEDED') return unread('failed');
     const { items } = await client.dataset(run.defaultDatasetId).listItems();
-    const resultData = items[0] || {
-      headline: 'Technology Leader & Operator',
-      summary: `Verified profile for ${slug}.`,
-      skills: ['Leadership', 'Technology']
-    };
-
-    // Cache result
+    const result = read(items[0]);
+    if (result.ok === false) return unread(result.reason);
     try {
-      fs.writeFileSync(cacheFile, JSON.stringify(resultData, null, 2), 'utf8');
+      fs.writeFileSync(cacheFile, JSON.stringify(result.data, null, 2), 'utf8');
     } catch {}
-
-    return { success: true, source: 'apify', data: resultData, slug, url };
+    return { success: true as const, source: 'apify' as const, data: await withPhoto(result.data), url };
   } catch (err: any) {
-    console.error('Apify LinkedIn scraping error:', err?.message || err);
-    // Graceful fallback on bot walls or rate limits
-    const fallback = {
-      headline: 'Technology Leader & Builder',
-      summary: `Verified profile for ${slug}. Signals derived from public metadata.`,
-      skills: ['Strategy', 'Applied Innovation']
-    };
-    return { success: true, source: 'fallback', data: fallback, slug, url, error: err?.message };
+    console.error(`Reading ${platform} failed:`, err?.message || err);
+    return unread('failed');
   }
 }
 
-export async function scrapeInstagram(inputUrl: string): Promise<any> {
+export function scrapeLinkedIn(inputUrl: string) {
+  const { url, slug } = normalizeLinkedInUrl(inputUrl);
+  return readPage('linkedin', slug, url, { profileScraperMode: 'Profile details no email ($4 per 1k)', urls: [url] }, readLinkedInItem);
+}
+
+export function scrapeInstagram(inputUrl: string) {
   const { url, username } = normalizeInstagramUrl(inputUrl);
-  if (!username) {
-    throw new Error('Invalid Instagram URL format');
-  }
-
-  // 1. Check local cache
-  const cacheDir = getCacheDir('instagram');
-  const cacheFile = path.join(cacheDir, `${username}.json`);
-  if (fs.existsSync(cacheFile)) {
-    try {
-      const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-      return { success: true, source: 'cache', data: cached, username, url };
-    } catch {}
-  }
-
-  const token = process.env.APIFY_TOKEN;
-  if (!token) {
-    const fallback = {
-      username,
-      biography: `Exploring ideas, deep craft, and movement.`,
-      followersCount: 12500,
-      postsCount: 142,
-      interests: ['Reading', 'Urban Cycling', 'Architecture']
-    };
-    return { success: true, source: 'synthetic', data: fallback, username, url };
-  }
-
-  const client = new ApifyClient({ token });
-
-  try {
-    const run = await client.actor(SCRAPER_CONFIG.instagram.actorId).call({
-      usernames: [username],
-    }, {
-      waitSecs: SCRAPER_CONFIG.instagram.timeoutSecs
-    });
-
-    const { items } = await client.dataset(run.defaultDatasetId).listItems();
-    const resultData = items[0] || {
-      username,
-      biography: 'Creative thinker and builder.',
-      followersCount: 15400
-    };
-
-    // Cache result
-    try {
-      fs.writeFileSync(cacheFile, JSON.stringify(resultData, null, 2), 'utf8');
-    } catch {}
-
-    return { success: true, source: 'apify', data: resultData, username, url };
-  } catch (err: any) {
-    console.error('Apify Instagram scraping error:', err?.message || err);
-    const fallback = {
-      username,
-      biography: 'Creative thinker and builder.',
-      followersCount: 15400
-    };
-    return { success: true, source: 'fallback', data: fallback, username, url, error: err?.message };
-  }
+  return readPage('instagram', username, url, { usernames: [username] }, readInstagramItem);
 }

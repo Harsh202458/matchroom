@@ -27,10 +27,6 @@ export function normalizePreference(pref?: string, gender?: string): 'men' | 'wo
 }
 
 /**
- * Returns true ONLY if both candidates mutually satisfy each other's gender & preference requirements.
- * Default for heterosexual cohorts: Men date Women, Women date Men.
- */
-/**
  * Canonical isEligiblePair function.
  * Missing data strictly means 'not eligible'.
  * Returns true ONLY if both candidates exist, have non-missing gender & looking_for data,
@@ -64,23 +60,34 @@ export function isEligiblePair(personA?: Candidate | null, personB?: Candidate |
   return aAcceptsB && bAcceptsA;
 }
 
-// Retain alias for backward compatibility
-export const isPairEligible = isEligiblePair;
-
 /**
  * Returns all candidates in `pool` that are eligible matches for `person`.
  */
 export function getEligiblePartners(person: Candidate, pool: Candidate[]): Candidate[] {
   if (!person || !pool) return [];
-  return pool.filter(p => isPairEligible(person, p));
+  return pool.filter(p => isEligiblePair(person, p));
+}
+
+type Gendered = { gender?: string } | null | undefined;
+
+export function genderLabel(p: Gendered): string {
+  const g = p?.gender?.toLowerCase();
+  return g === 'female' ? 'Woman' : g === 'male' ? 'Man' : 'Other';
+}
+
+export function seekingLabel(p: { gender?: string; looking_for?: string; seeking?: string }): string {
+  return normalizePreference(p.looking_for || p.seeking, p.gender);
 }
 
 /**
- * Returns the best default sample partner for a given candidate (always an eligible match).
+ * Who to rank for a person. Mutual matches first; if there are none, everyone who
+ * fits this person's own preference (so nobody gets an empty page), flagged as one-sided.
  */
-export function getSamplePartner(person: Candidate, pool: Candidate[]): Candidate | null {
-  const eligible = getEligiblePartners(person, pool);
-  if (eligible.length > 0) return eligible[0];
-  // If pool is completely one-sided, return null
-  return null;
+export function getCandidates<T extends Candidate>(person: T, pool: T[]): { list: T[]; mutual: boolean } {
+  const mutual = getEligiblePartners(person, pool) as T[];
+  if (mutual.length) return { list: mutual, mutual: true };
+  const pref = seekingLabel(person);
+  const list = pool.filter(p => String(p.id) !== String(person.id) &&
+    (pref === 'everyone' || (pref === 'women' ? p.gender === 'female' : p.gender === 'male')));
+  return { list, mutual: false };
 }

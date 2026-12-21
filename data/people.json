@@ -1,277 +1,74 @@
 [
   {
     "id": 1,
-    "name": "Pieter Levels",
+    "name": "Elliot Marsh",
     "gender": "male",
     "looking_for": "women",
     "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/pieterlevelsnomad/",
-    "instagram": "https://www.instagram.com/levels.io/",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder at Nomad List, Remote OK, Photo AI"
+    "photo": "/avatars/1.jpg",
+    "headline": "Runs three small software tools from wherever he is living"
   },
   {
     "id": 2,
-    "name": "Dr. Andrew Huberman",
+    "name": "Dr. Mateo Rivas",
     "gender": "male",
     "looking_for": "women",
     "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/andrew-huberman/",
-    "instagram": "https://www.instagram.com/hubermanlab/",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80",
-    "headline": "Neurobiologist & Professor at Stanford University School of Medicine | Host of Huberman Lab"
-  },
-  {
-    "id": 3,
-    "name": "Lex Fridman",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/lexfridman/",
-    "instagram": "https://www.instagram.com/lexfridman/",
-    "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80",
-    "headline": "Host of Lex Fridman Podcast | AI Researcher at MIT"
-  },
-  {
-    "id": 4,
-    "name": "Gary Vaynerchuk",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/garyvaynerchuk/",
-    "instagram": "https://www.instagram.com/garyvee/",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80",
-    "headline": "Chairman of VaynerX, CEO of VaynerMedia, 5x NYT Bestselling Author"
+    "photo": "/avatars/2.jpg",
+    "headline": "Sleep doctor and early-morning trail runner"
   },
   {
     "id": 5,
-    "name": "Tim Ferriss",
+    "name": "Julian Ashford",
     "gender": "male",
     "looking_for": "women",
     "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/timferriss/",
-    "instagram": "https://www.instagram.com/timferriss/",
-    "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80",
-    "headline": "Author of The 4-Hour Workweek | Host of The Tim Ferriss Show"
-  },
-  {
-    "id": 6,
-    "name": "Ali Abdaal",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/aliabdaal/",
-    "instagram": "https://www.instagram.com/aliabdaal/",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&auto=format&fit=crop&q=80",
-    "headline": "Doctor turned Creator & Entrepreneur | Author of Feel-Good Productivity"
+    "photo": "/avatars/5.jpg",
+    "headline": "Restaurant critic and Saturday-night tango dancer"
   },
   {
     "id": 7,
-    "name": "Sahil Bloom",
+    "name": "Luca Ferrante",
     "gender": "male",
     "looking_for": "women",
     "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/sahilbloom/",
-    "instagram": "https://www.instagram.com/sahilbloom/",
-    "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80",
-    "headline": "Author of The 5 Types of Wealth | Managing Partner at SRB Ventures"
-  },
-  {
-    "id": 8,
-    "name": "Alexis Ohanian",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/alexisohanian/",
-    "instagram": "https://www.instagram.com/alexisohanian/",
-    "photo": "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder at Seven Seven Six | Co-Founder at Reddit"
-  },
-  {
-    "id": 9,
-    "name": "Naval Ravikant",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/navalravikant/",
-    "instagram": "https://www.instagram.com/naval/",
-    "photo": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&auto=format&fit=crop&q=80",
-    "headline": "Co-Founder at AngelList | Philosopher & Investor"
-  },
-  {
-    "id": 10,
-    "name": "Lenny Rachitsky",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/lennyrachitsky/",
-    "instagram": "https://www.instagram.com/lennyrachitsky/",
-    "photo": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&auto=format&fit=crop&q=80",
-    "headline": "Author of Lenny's Newsletter & Host of Lenny's Podcast | Ex-Airbnb Product Lead"
-  },
-  {
-    "id": 11,
-    "name": "Kunal Shah",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/kunal-shah-7949171/",
-    "instagram": "https://www.instagram.com/kunalb11/",
-    "photo": "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder at CRED | Philosopher of Human Behavior & Fintech Pioneer"
-  },
-  {
-    "id": 12,
-    "name": "Shaan Puri",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/shaanvp/",
-    "instagram": "https://www.instagram.com/shaanvp/",
-    "photo": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=400&auto=format&fit=crop&q=80",
-    "headline": "Host of My First Million Podcast | Entrepreneur & Investor"
-  },
-  {
-    "id": 13,
-    "name": "Mark Zuckerberg",
-    "gender": "male",
-    "looking_for": "women",
-    "seeking": "women",
-    "linkedin": "https://www.linkedin.com/in/mark-zuckerberg-618bba58/",
-    "instagram": "https://www.instagram.com/zuck/",
-    "photo": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder and CEO at Meta"
+    "photo": "/avatars/7.jpg",
+    "headline": "Financial planner, home cook and dad of one"
   },
   {
     "id": 14,
-    "name": "Sara Blakely",
+    "name": "Hannah Whitfield",
     "gender": "female",
     "looking_for": "men",
     "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/sarablakely/",
-    "instagram": "https://www.instagram.com/sarablakely/",
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder & Executive Chairwoman at SPANX & Sneex | Self-Made Billionaire"
+    "photo": "/avatars/14.jpg",
+    "headline": "Founder of a rainwear brand that began at her kitchen table"
   },
   {
     "id": 15,
-    "name": "Melanie Perkins",
+    "name": "Maya Ellison",
     "gender": "female",
     "looking_for": "men",
     "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/melanieperkins/",
-    "instagram": "https://www.instagram.com/melanieperkins/",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80",
-    "headline": "CEO and Co-founder at Canva"
+    "photo": "/avatars/15.jpg",
+    "headline": "Started a free design school, windsurfs badly"
   },
   {
     "id": 16,
-    "name": "Whitney Wolfe Herd",
+    "name": "Iris Moreau",
     "gender": "female",
     "looking_for": "men",
     "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/whitney-wolfe-herd-8b776a38/",
-    "instagram": "https://www.instagram.com/whitney/",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder and Executive Chair at Bumble Inc."
-  },
-  {
-    "id": 17,
-    "name": "Marie Forleo",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/marieforleo/",
-    "instagram": "https://www.instagram.com/marieforleo/",
-    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80",
-    "headline": "Entrepreneur, NYT Bestselling Author & Host of MarieTV"
+    "photo": "/avatars/16.jpg",
+    "headline": "Couples counsellor who acts in community theatre"
   },
   {
     "id": 18,
-    "name": "Mira Murati",
+    "name": "Sofia Mendes",
     "gender": "female",
     "looking_for": "men",
     "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/mira-murati/",
-    "instagram": "https://www.instagram.com/miramurati/",
-    "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&auto=format&fit=crop&q=80",
-    "headline": "AI Systems Architect, Former Chief Technology Officer at OpenAI"
-  },
-  {
-    "id": 19,
-    "name": "Dr. Fei-Fei Li",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/fei-fei-li-4541247/",
-    "instagram": "https://www.instagram.com/feifeili/",
-    "photo": "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=400&auto=format&fit=crop&q=80",
-    "headline": "Sequoia Professor of Computer Science at Stanford University | Co-Director, Stanford HAI"
-  },
-  {
-    "id": 20,
-    "name": "Deepika Padukone",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/deepikapadukone/",
-    "instagram": "https://www.instagram.com/deepikapadukone/",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder at 82°E | Mental Health Advocate & Chairperson, Live Love Laugh Foundation"
-  },
-  {
-    "id": 21,
-    "name": "Priyanka Chopra",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/priyanka-chopra/",
-    "instagram": "https://www.instagram.com/priyankachopra/",
-    "photo": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&auto=format&fit=crop&q=80",
-    "headline": "Global Producer, Entrepreneur & UNICEF Goodwill Ambassador"
-  },
-  {
-    "id": 22,
-    "name": "Arianna Huffington",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/ariannahuffington/",
-    "instagram": "https://www.instagram.com/ariannahuff/",
-    "photo": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder & CEO at Thrive Global | Founder of The Huffington Post"
-  },
-  {
-    "id": 23,
-    "name": "Reshma Saujani",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/reshma-saujani/",
-    "instagram": "https://www.instagram.com/reshmasaujani/",
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder & CEO of Moms First | Founder of Girls Who Code"
-  },
-  {
-    "id": 24,
-    "name": "Gwyneth Paltrow",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/gwynethpaltrow/",
-    "instagram": "https://www.instagram.com/gwynethpaltrow/",
-    "photo": "https://images.unsplash.com/photo-1548142813-c348350df52b?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder & CEO at goop.com"
-  },
-  {
-    "id": 25,
-    "name": "Jessica Alba",
-    "gender": "female",
-    "looking_for": "men",
-    "seeking": "men",
-    "linkedin": "https://www.linkedin.com/in/jessica-alba-85880b43/",
-    "instagram": "https://www.instagram.com/jessicaalba/",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&auto=format&fit=crop&q=80",
-    "headline": "Founder & Chief Creative Officer at The Honest Company"
+    "photo": "/avatars/18.jpg",
+    "headline": "Software safety engineer and classical pianist"
   }
 ]

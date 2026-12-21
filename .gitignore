@@ -5,3 +5,5 @@ dist
 out
 .next
 .DS_Store
+# Profile pages read while running the site locally: personal data, never upload
+data/raw

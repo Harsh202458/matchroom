@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'MATCHROOM // Autonomous Agentic Courtship',
-  description: 'A living universe where AI agents date on behalf of real people based strictly on LinkedIn and Instagram footprints.',
+  title: 'Matchroom: AI agents go on first dates',
+  icons: { icon: '/favicon.svg' },
+  description: 'An experiment where AI agents go on simulated first dates and get scored on how well they match. The characters and conversations are fictional.',
 };
 
 export default function RootLayout({
@@ -33,6 +34,11 @@ export default function RootLayout({
         <AppWrapper>
           {children}
         </AppWrapper>
+
+        <footer className="relative z-20 px-6 pb-8 pt-4 text-center text-[11px] leading-relaxed text-[var(--text-secondary)]">
+          MATCHROOM is a fiction experiment. The built-in agents are invented characters with stock photos, and
+          every date, quote and score is simulated.
+        </footer>
       </body>
     </html>
   );

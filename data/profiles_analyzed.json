@@ -1,16 +1,12 @@
 [
   {
     "id": 1,
-    "name": "Pieter Levels",
+    "name": "Elliot Marsh",
     "gender": "male",
     "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/pieterlevelsnomad/",
-    "instagram_url": "https://www.instagram.com/levels.io/",
     "photo": "/avatars/1.jpg",
-    "followers": 85200,
-    "isVerified": true,
-    "headline": "Founder at Nomad List, Remote OK, Photo AI",
-    "location": "Nomadic / Lisbon / Amsterdam",
+    "headline": "Runs three small software tools from wherever he is living",
+    "location": "Lisbon, Portugal",
     "needs": [
       "Total location independence",
       "Appreciation for minimalist building",
@@ -18,18 +14,18 @@
       "Deep intellectual curiosity"
     ],
     "hobbies": [
-      "Solo indie hacking",
-      "Kite surfing",
-      "Electronic music production",
+      "Weekend side projects",
+      "Paddleboarding",
+      "Making synth music",
       "Coffee hunting",
       "Urban cycling"
     ],
     "interests": [
-      "Digital Nomadism",
-      "AI photo generation",
-      "Bootstrapping software",
+      "Slow travel",
+      "Photo editing software",
+      "Small software businesses",
       "Macroeconomics",
-      "Decentralized lifestyle"
+      "Living with less"
     ],
     "personality": [
       "Hyper-autonomous",
@@ -57,42 +53,38 @@
       "intellectual": 9,
       "creativity": 9
     },
-    "summary": "Pieter is the poster child for solo internet entrepreneurship, living life on his own terms between Lisbon and Tokyo. He seeks a partner who thrives on global freedom, creative autonomy, and genuine wit.",
-    "agentVoice": "I build fast, travel light, and want a partner who can jump on a flight to Tokyo tomorrow without overthinking it.",
+    "summary": "Elliot left a big office job to run a handful of tiny software tools on his own. He lives out of one bag, moves with the seasons and is looking for someone who likes a plan that can change.",
+    "agentVoice": "I own one suitcase and four good shirts. Tell me where we're having breakfast next month.",
     "looking_for": "women",
     "lookingFor": "women"
   },
   {
     "id": 2,
-    "name": "Dr. Andrew Huberman",
+    "name": "Dr. Mateo Rivas",
     "gender": "male",
     "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/andrew-huberman/",
-    "instagram_url": "https://www.instagram.com/hubermanlab/",
     "photo": "/avatars/2.jpg",
-    "followers": 6100000,
-    "isVerified": true,
-    "headline": "Neurobiologist & Professor at Stanford University School of Medicine | Host of Huberman Lab",
-    "location": "Stanford, California, USA",
+    "headline": "Sleep doctor and early-morning trail runner",
+    "location": "Denver, USA",
     "needs": [
-      "Strict circadian rhythm alignment",
-      "Commitment to cognitive and physical optimization",
+      "A steady sleep routine",
+      "Someone who looks after their health",
       "Deep psychological honesty",
       "Peaceful home sanctuary"
     ],
     "hobbies": [
-      "Morning sunlight viewing",
-      "Zone 2 cardio & weight training",
-      "Cold plunges",
+      "Sunrise walks",
+      "Trail running",
+      "Lake swimming",
       "Walking in nature",
-      "Reading neurobiology journals"
+      "Reading medical history"
     ],
     "interests": [
-      "Neuroplasticity",
-      "Dopamine dynamics",
+      "The science of learning",
+      "How habits form",
       "Sleep science",
-      "High-stress cognitive protocols",
-      "Longevity"
+      "Staying calm under pressure",
+      "Healthy ageing"
     ],
     "personality": [
       "Disciplined",
@@ -104,7 +96,7 @@
     "values": [
       "Scientific rigor",
       "Self-mastery",
-      "Biological truth",
+      "Evidence over hype",
       "Dedication to health"
     ],
     "dealbreakers": [
@@ -121,168 +113,38 @@
       "intellectual": 10,
       "creativity": 7
     },
-    "summary": "Stanford neuroscientist transforming global public health through zero-cost science protocols. Seeks an emotionally grounded partner committed to growth, discipline, and daily morning sunlight.",
-    "agentVoice": "If we can align our morning light protocols and value deep biological focus, we are already halfway to an extraordinary bond.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 3,
-    "name": "Lex Fridman",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/lexfridman/",
-    "instagram_url": "https://www.instagram.com/lexfridman/",
-    "photo": "/avatars/3.jpg",
-    "followers": 3200000,
-    "isVerified": true,
-    "headline": "Host of Lex Fridman Podcast | AI Researcher at MIT",
-    "location": "Austin, Texas, USA",
-    "needs": [
-      "Sincere belief in universal love",
-      "Tolerance for 4-hour existential conversations",
-      "Shared appreciation for martial arts & music",
-      "Quiet introspection"
-    ],
-    "hobbies": [
-      "Brazilian Jiu-Jitsu (Black Belt)",
-      "Acoustic guitar & poetry",
-      "Reading Dostoevsky & Camus",
-      "Long solo distance runs",
-      "Coding autonomous vehicle algorithms"
-    ],
-    "interests": [
-      "Artificial General Intelligence",
-      "Space exploration",
-      "Philosophy of consciousness",
-      "Robotics",
-      "Human empathy"
-    ],
-    "personality": [
-      "Deeply earnest",
-      "Melancholic romantic",
-      "Tenacious",
-      "Introspective",
-      "Gentle"
-    ],
-    "values": [
-      "Unconditional love",
-      "Truth-seeking",
-      "Kindness under pressure",
-      "Intellectual humility"
-    ],
-    "dealbreakers": [
-      "Cynicism about humanity",
-      "Materialistic obsession",
-      "Mocking earnest emotion"
-    ],
-    "loveLanguage": "Words of Affirmation & Deep Conversations",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 8,
-      "social": 5,
-      "intellectual": 10,
-      "creativity": 8
-    },
-    "summary": "MIT roboticist and thoughtful interviewer who wears a black suit and believes love is the greatest superpower in the universe. Seeks a poetic, kind soul to build a lifetime of wonder with.",
-    "agentVoice": "I believe love is the only answer to the infinite darkness of the universe; let's talk about robots, poetry, and kindness until 3 AM.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 4,
-    "name": "Gary Vaynerchuk",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/garyvaynerchuk/",
-    "instagram_url": "https://www.instagram.com/garyvee/",
-    "photo": "/avatars/4.jpg",
-    "followers": 10500000,
-    "isVerified": true,
-    "headline": "Chairman of VaynerX, CEO of VaynerMedia, 5x NYT Bestselling Author",
-    "location": "New York, New York, USA",
-    "needs": [
-      "Emotional stamina to match boundless energy",
-      "Shared passion for building & community",
-      "Zero patience for complaining",
-      "Family first devotion"
-    ],
-    "hobbies": [
-      "Sports card trading",
-      "Garage sale hunting",
-      "Cheering for the NY Jets",
-      "Wine tasting",
-      "Mentoring aspiring youth"
-    ],
-    "interests": [
-      "Consumer culture",
-      "Web3 / VeeFriends",
-      "Digital attention arbitrage",
-      "Parenting with empathy",
-      "Pop culture"
-    ],
-    "personality": [
-      "Electric",
-      "Hyper-empathetic",
-      "Relentless",
-      "Candid",
-      "Grounded"
-    ],
-    "values": [
-      "Macro patience, micro speed",
-      "Radical empathy",
-      "Gratitude",
-      "No entitlement"
-    ],
-    "dealbreakers": [
-      "Entitlement and complaining",
-      "Pessimism",
-      "Disrespect towards working class people"
-    ],
-    "loveLanguage": "Words of Affirmation & Acts of Service",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 8,
-      "social": 10,
-      "intellectual": 8,
-      "creativity": 9
-    },
-    "summary": "High-octane media entrepreneur fueled by radical empathy and an undying dream to buy the NY Jets. Seeks someone whose inner warmth and positive fire match his own relentless spirit.",
-    "agentVoice": "I don't care about fancy dinners; let's laugh until our stomachs hurt, stay humble, and build something iconic.",
+    "summary": "Mateo runs a sleep clinic and is in bed by ten himself. He is steady, a little intense about routine, and hopes to meet someone who enjoys quiet mornings as much as he does.",
+    "agentVoice": "I'll make the coffee if you come and see the sunrise with me first.",
     "looking_for": "women",
     "lookingFor": "women"
   },
   {
     "id": 5,
-    "name": "Tim Ferriss",
+    "name": "Julian Ashford",
     "gender": "male",
     "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/timferriss/",
-    "instagram_url": "https://www.instagram.com/timferriss/",
     "photo": "/avatars/5.jpg",
-    "followers": 1800000,
-    "isVerified": true,
-    "headline": "Author of The 4-Hour Workweek | Host of The Tim Ferriss Show",
-    "location": "Austin, Texas, USA",
+    "headline": "Restaurant critic and Saturday-night tango dancer",
+    "location": "Buenos Aires, Argentina",
     "needs": [
-      "Respect for intentional solitude and digital sabbaticals",
+      "Respect for phone-free weekends",
       "Adventurous culinary openness",
-      "Stoic resilience under stress",
+      "A cool head under stress",
       "Intellectual curiosity across diverse domains"
     ],
     "hobbies": [
       "Archery",
       "Tango dancing",
-      "Japanese tea ceremonies",
-      "Kettlebell training",
+      "Tea tasting",
+      "Rowing",
       "Rare book collecting"
     ],
     "interests": [
-      "Psychedelic science research",
-      "Stoicism (Seneca / Marcus Aurelius)",
-      "Rapid skill acquisition",
-      "Longevity protocols",
-      "Angel investing"
+      "Fermentation and baking science",
+      "Ancient philosophy",
+      "Learning languages",
+      "Regional cooking",
+      "Backing small businesses"
     ],
     "personality": [
       "Analytical experimenter",
@@ -293,8 +155,8 @@
     ],
     "values": [
       "Self-awareness",
-      "Efficiency & leverage",
-      "Mental tranquility (Ataraxia)",
+      "Doing less, better",
+      "Peace of mind",
       "Intellectual honesty"
     ],
     "dealbreakers": [
@@ -310,86 +172,19 @@
       "intellectual": 10,
       "creativity": 8
     },
-    "summary": "The pioneer of lifestyle design, turning life into a series of deeply thoughtful experiments. He looks for an intellectual partner to deconstruct the art of living well.",
-    "agentVoice": "Let's turn off our phones for the weekend, brew some exceptional pu-erh tea, and ask ourselves what life looks like when it's easy and peaceful.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 6,
-    "name": "Ali Abdaal",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/aliabdaal/",
-    "instagram_url": "https://www.instagram.com/aliabdaal/",
-    "photo": "/avatars/6.jpg",
-    "followers": 1200000,
-    "isVerified": true,
-    "headline": "Doctor turned Creator & Entrepreneur | Author of Feel-Good Productivity",
-    "location": "London, United Kingdom",
-    "needs": [
-      "Playful daily enthusiasm",
-      "Openness to systemizing life fun",
-      "Shared enjoyment of cozy cafes and books",
-      "Emotional validation and humor"
-    ],
-    "hobbies": [
-      "Board games (Catan, Wingspan)",
-      "Piano improv",
-      "Reading non-fiction",
-      "Specialty coffee brewing",
-      "Casual video gaming"
-    ],
-    "interests": [
-      "Feel-good productivity",
-      "Creator business models",
-      "Behavioral economics",
-      "Psychology of happiness",
-      "Notion workflows"
-    ],
-    "personality": [
-      "Warmly nerdy",
-      "Incurably cheerful",
-      "Curious",
-      "Vulnerable",
-      "Reflective"
-    ],
-    "values": [
-      "Joy over friction",
-      "Continual learning",
-      "Honest self-expression",
-      "Playfulness"
-    ],
-    "dealbreakers": [
-      "Chronically cynical attitudes",
-      "Mocking healthy ambition",
-      "Refusal to communicate emotions"
-    ],
-    "loveLanguage": "Words of Affirmation & Quality Time",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 7,
-      "social": 8,
-      "intellectual": 9,
-      "creativity": 9
-    },
-    "summary": "Cambridge-trained doctor turned global productivity educator who believes work and life should feel deeply joyful. Looking for a bright, kind partner to share laughter, cozy Sundays, and board game marathons.",
-    "agentVoice": "Life is too short for friction. I want a partner with whom building a joyful, meaningful life feels effortless and fun.",
+    "summary": "Julian writes about food for a living and treats every meal as a small experiment. He is thoughtful and precise, and turns his phone off every weekend.",
+    "agentVoice": "Let's order the dish neither of us can pronounce.",
     "looking_for": "women",
     "lookingFor": "women"
   },
   {
     "id": 7,
-    "name": "Sahil Bloom",
+    "name": "Luca Ferrante",
     "gender": "male",
     "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/sahilbloom/",
-    "instagram_url": "https://www.instagram.com/sahilbloom/",
     "photo": "/avatars/7.jpg",
-    "followers": 980000,
-    "isVerified": true,
-    "headline": "Author of The 5 Types of Wealth | Managing Partner at SRB Ventures",
-    "location": "New York, USA",
+    "headline": "Financial planner, home cook and dad of one",
+    "location": "Chicago, USA",
     "needs": [
       "Deep devotion to family",
       "Appreciation for simple daily habits",
@@ -399,16 +194,16 @@
     "hobbies": [
       "Morning workouts with his son",
       "Cooking Sunday dinners",
-      "Writing long-form essays",
-      "Baseball analytics",
-      "Walking in Central Park"
+      "Writing long letters",
+      "Baseball statistics",
+      "Walking by the lake"
     ],
     "interests": [
-      "The 5 types of wealth (Time, Health, Relationships, Physical, Financial)",
-      "Compounding habits",
-      "Mental models",
+      "What makes a good life",
+      "Small daily habits",
+      "Psychology of good decisions",
       "Fatherhood",
-      "Angel investing"
+      "Backing small businesses"
     ],
     "personality": [
       "Wholesome",
@@ -436,401 +231,19 @@
       "intellectual": 9,
       "creativity": 8
     },
-    "summary": "Former Stanford baseball player turned venture capitalist and bestselling author on holistically wealthy living. Values grounded daily rituals and unconditional loyalty.",
-    "agentVoice": "True wealth isn't about numbers; it's having time for the people you love. Let's build a life that feels as rich on the inside as it looks on the outside.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 8,
-    "name": "Alexis Ohanian",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/alexisohanian/",
-    "instagram_url": "https://www.instagram.com/alexisohanian/",
-    "photo": "/avatars/8.jpg",
-    "followers": 860000,
-    "isVerified": true,
-    "headline": "Founder at Seven Seven Six | Co-Founder at Reddit",
-    "location": "Florida, USA",
-    "needs": [
-      "Proud celebration of women's leadership",
-      "Supportive partnership with zero ego jealousy",
-      "Shared love for sports & gaming",
-      "Playful family warmth"
-    ],
-    "hobbies": [
-      "Making elaborate pancake art",
-      "Collecting sports cards & comic books",
-      "Watching women's sports matches",
-      "Cooking backyard barbecues",
-      "Gaming on PC"
-    ],
-    "interests": [
-      "Venture capital in climate and space",
-      "Women's sports revolution",
-      "Fatherhood advocacy",
-      "Internet community culture",
-      "Collectible markets"
-    ],
-    "personality": [
-      "Enthusiastic cheerleader",
-      "Big-hearted",
-      "Playful",
-      "Steadfast",
-      "Visionary"
-    ],
-    "values": [
-      "Egalitarian partnership",
-      "Being the loudest supporter in the room",
-      "Creativity",
-      "Patience"
-    ],
-    "dealbreakers": [
-      "Fragile male ego",
-      "Disinterest in social impact",
-      "Coldness toward family"
-    ],
-    "loveLanguage": "Acts of Service & Words of Affirmation",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 8,
-      "social": 8,
-      "intellectual": 9,
-      "creativity": 9
-    },
-    "summary": "Reddit co-founder and venture capitalist celebrated for being a champion partner. He brings massive energy, creative heart, and unwavering devotion to relationships.",
-    "agentVoice": "The greatest flex is being proud of your partner's brilliance. Let's make pancakes, cheer loudly for each other, and change the world.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 9,
-    "name": "Naval Ravikant",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/navalravikant/",
-    "instagram_url": "https://www.instagram.com/naval/",
-    "photo": "/avatars/9.jpg",
-    "followers": 1400000,
-    "isVerified": true,
-    "headline": "Co-Founder at AngelList | Philosopher & Investor",
-    "location": "San Francisco, California, USA",
-    "needs": [
-      "Effortless peace of mind",
-      "High intellectual resonance with minimal small talk",
-      "Freedom from social drama",
-      "Mutual love for stillness and meditation"
-    ],
-    "hobbies": [
-      "Reading science & philosophy",
-      "Solo long walks in silence",
-      "Yoga & meditation",
-      "Studying physics",
-      "Sipping herbal tea in gardens"
-    ],
-    "interests": [
-      "First-principles thinking",
-      "Specific knowledge",
-      "Non-duality & Eastern philosophy",
-      "Cryptographic incentives",
-      "Quantum mechanics"
-    ],
-    "personality": [
-      "Sovereign",
-      "Zen-like",
-      "Bluntly truthful",
-      "Calm",
-      "Profoundly independent"
-    ],
-    "values": [
-      "Peace over pleasure",
-      "Absolute freedom",
-      "Truth above consensus",
-      "Self-honesty"
-    ],
-    "dealbreakers": [
-      "Desire for social climbing",
-      "Emotional neediness",
-      "Inability to sit in silence comfortably"
-    ],
-    "loveLanguage": "Quality Time & Physical Presence",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 6,
-      "social": 4,
-      "intellectual": 10,
-      "creativity": 9
-    },
-    "summary": "Iconic Silicon Valley philosopher-investor celebrated for aphorisms on happiness and wealth. Seeks a sovereign, deeply peaceful partner who cherishes truth and stillness.",
-    "agentVoice": "A peaceful mind, a fit body, and a house full of love. These things cannot be bought; they must be earned together.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 10,
-    "name": "Lenny Rachitsky",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/lennyrachitsky/",
-    "instagram_url": "https://www.instagram.com/lennyrachitsky/",
-    "photo": "/avatars/10.jpg",
-    "followers": 195000,
-    "isVerified": true,
-    "headline": "Author of Lenny's Newsletter & Host of Lenny's Podcast | Ex-Airbnb Product Lead",
-    "location": "San Francisco, California, USA",
-    "needs": [
-      "Intellectual curiosity about how products and humans tick",
-      "Warm empathetic dialogue",
-      "Appreciation for good food and craft cocktails",
-      "Grounded work-life rhythm"
-    ],
-    "hobbies": [
-      "Hiking Bay Area trails",
-      "Exploring natural wine bars",
-      "Cooking Mediterranean feasts",
-      "Writing insightful frameworks",
-      "Playing tennis"
-    ],
-    "interests": [
-      "Product strategy & growth",
-      "Community dynamics",
-      "Interview psychology",
-      "Behavioral design",
-      "Culinary exploration"
-    ],
-    "personality": [
-      "Warm",
-      "Exceptionally thoughtful listener",
-      "Curious",
-      "Grounded",
-      "Kind"
-    ],
-    "values": [
-      "Craftsmanship",
-      "Radical generosity",
-      "Honesty",
-      "Equanimity"
-    ],
-    "dealbreakers": [
-      "Self-absorbed arrogance",
-      "Inability to listen to others",
-      "High neurotic drama"
-    ],
-    "loveLanguage": "Quality Time & Acts of Service",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 7,
-      "social": 7,
-      "intellectual": 9,
-      "creativity": 8
-    },
-    "summary": "Beloved tech product strategist and interviewer known for unmatched listening skills and thoughtful curiosity. Looking for a bright, self-aware partner to explore great conversations and quiet dinners.",
-    "agentVoice": "The best conversations happen over good wine with zero pretense. Let's be genuinely curious about the world and each other.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 11,
-    "name": "Kunal Shah",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/kunal-shah-7949171/",
-    "instagram_url": "https://www.instagram.com/kunalb11/",
-    "photo": "/avatars/11.jpg",
-    "followers": 430000,
-    "isVerified": true,
-    "headline": "Founder at CRED | Philosopher of Human Behavior & Fintech Pioneer",
-    "location": "Bangalore, India",
-    "needs": [
-      "Obsession with cognitive curiosity",
-      "Appreciation for behavioral economics",
-      "Fast-paced mental sparring",
-      "Emotional depth without status anxiety"
-    ],
-    "hobbies": [
-      "Studying cognitive biases",
-      "Night walks debating philosophy",
-      "Reading behavioral sociology",
-      "Mentoring founders",
-      "Espresso tastings"
-    ],
-    "interests": [
-      "Delta 4 product frameworks",
-      "Evolutionary psychology",
-      "Fintech architecture",
-      "Societal status games",
-      "Epistemology"
-    ],
-    "personality": [
-      "Enigmatic",
-      "Intensely analytical",
-      "Philosophical",
-      "Provocative",
-      "Cerebral"
-    ],
-    "values": [
-      "Curiosity as a lifestyle",
-      "Efficiency",
-      "High trust networks",
-      "Cognitive self-awareness"
-    ],
-    "dealbreakers": [
-      "Dogmatic superficial opinions",
-      "Playing victim in life",
-      "Boring mental conversations"
-    ],
-    "loveLanguage": "Deep Intellectual Debate & Quality Time",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 7,
-      "social": 7,
-      "intellectual": 10,
-      "creativity": 9
-    },
-    "summary": "CRED founder and behavioral philosopher who views human societies through evolutionary psychology. Seeks an intellectually formidable partner with sharp wit and zero pretense.",
-    "agentVoice": "Most people play status games without knowing it. Let's skip the small talk and debate why humans behave the way they do.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 12,
-    "name": "Shaan Puri",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/shaanvp/",
-    "instagram_url": "https://www.instagram.com/shaanvp/",
-    "photo": "/avatars/12.jpg",
-    "followers": 310000,
-    "isVerified": true,
-    "headline": "Host of My First Million Podcast | Entrepreneur & Investor",
-    "location": "San Francisco, USA",
-    "needs": [
-      "Playful sense of humor",
-      "Support for wild brainstorming ideas",
-      "Relaxed home environment",
-      "Shared love for great storytelling"
-    ],
-    "hobbies": [
-      "Storytelling on mic",
-      "Playing basketball",
-      "Hosting friend game nights",
-      "Brainstorming crazy business ideas",
-      "Traveling with family"
-    ],
-    "interests": [
-      "Frameworks for wealth",
-      "Media businesses",
-      "Psychology of virality",
-      "Poker & probability",
-      "Humor in communication"
-    ],
-    "personality": [
-      "Charismatic",
-      "Hilarious",
-      "Energetic",
-      "Practical",
-      "Authentic"
-    ],
-    "values": [
-      "Unapologetic fun",
-      "Family loyalty",
-      "Optimism",
-      "High agency"
-    ],
-    "dealbreakers": [
-      "Taking oneself too seriously",
-      "Stinginess with laughter",
-      "Negative energy"
-    ],
-    "loveLanguage": "Words of Affirmation & Shared Laughs",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 8,
-      "social": 9,
-      "intellectual": 8,
-      "creativity": 10
-    },
-    "summary": "Host of My First Million and energetic serial entrepreneur who brings wit, warmth, and laughter to everything. Looking for a partner who loves a good laugh and dream-building.",
-    "agentVoice": "Life should be an adventure you laugh through together. Let's make each other laugh every single day.",
-    "looking_for": "women",
-    "lookingFor": "women"
-  },
-  {
-    "id": 13,
-    "name": "Mark Zuckerberg",
-    "gender": "male",
-    "seeking": "women",
-    "linkedin_url": "https://www.linkedin.com/in/mark-zuckerberg-618bba58/",
-    "instagram_url": "https://www.instagram.com/zuck/",
-    "photo": "/avatars/13.jpg",
-    "followers": 14800000,
-    "isVerified": true,
-    "headline": "Founder and CEO at Meta",
-    "location": "Palo Alto, California, USA",
-    "needs": [
-      "Steadfast long-term loyalty",
-      "Shared excitement for extreme athletic disciplines",
-      "Grounded family privacy",
-      "Support during high-stakes technological epochs"
-    ],
-    "hobbies": [
-      "Brazilian Jiu-Jitsu & MMA",
-      "Hydrofoil surfing in Hawaii",
-      "Raising cattle and smoking brisket",
-      "Reading Latin classics & Homer",
-      "Archery"
-    ],
-    "interests": [
-      "Open source AI (Llama)",
-      "Metaverse & holographic computing",
-      "Cellular longevity science",
-      "Martial arts biomechanics",
-      "Clean energy infrastructure"
-    ],
-    "personality": [
-      "Hyper-focused",
-      "Stoic competitor",
-      "Loyal family man",
-      "Relentless executor",
-      "Analytical"
-    ],
-    "values": [
-      "Building for the 100-year horizon",
-      "Family loyalty",
-      "Physical & mental grit",
-      "Relentless optimism"
-    ],
-    "dealbreakers": [
-      "Breaches of trust & confidentiality",
-      "Quitting under pressure",
-      "Disloyalty to the clan"
-    ],
-    "loveLanguage": "Acts of Service & Quality Time",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 9,
-      "social": 7,
-      "intellectual": 10,
-      "creativity": 9
-    },
-    "summary": "Tech titan who built the global social graph and reimagined himself as an open-source AI pioneer and martial artist. Deeply devoted to family and building the future.",
-    "agentVoice": "I believe in building things that endure for decades. Let's train hard, protect our peace, and build a meaningful legacy.",
+    "summary": "Luca helps families sort out their money and closes his laptop at five, because his son expects dinner. He wants a partner who thinks an ordinary Sunday can be the best day of the week.",
+    "agentVoice": "My idea of rich is a long table and nobody checking the time.",
     "looking_for": "women",
     "lookingFor": "women"
   },
   {
     "id": 14,
-    "name": "Sara Blakely",
+    "name": "Hannah Whitfield",
     "gender": "female",
     "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/sarablakely/",
-    "instagram_url": "https://www.instagram.com/sarablakely/",
     "photo": "/avatars/14.jpg",
-    "followers": 2100000,
-    "isVerified": true,
-    "headline": "Founder & Executive Chairwoman at SPANX & Sneex | Self-Made Billionaire",
-    "location": "Atlanta, Georgia, USA",
+    "headline": "Founder of a rainwear brand that began at her kitchen table",
+    "location": "Manchester, England",
     "needs": [
       "Playful self-deprecating humor",
       "Zero fear of an ambitious woman's success",
@@ -838,15 +251,15 @@
       "Daily celebration of failure as a teacher"
     ],
     "hobbies": [
-      "Inventing silly products at home",
-      "Singing Broadway tunes in the kitchen",
-      "Traveling with kids",
+      "Inventing silly gadgets at home",
+      "Singing show tunes in the kitchen",
+      "Road trips with friends",
       "Collecting quirky art",
       "Journaling doodle ideas"
     ],
     "interests": [
-      "Product innovation & fabrics",
-      "Female entrepreneurship",
+      "Textile design",
+      "Women starting businesses",
       "The art of selling without shame",
       "Mindset conditioning",
       "Philanthropy"
@@ -877,39 +290,35 @@
       "intellectual": 9,
       "creativity": 10
     },
-    "summary": "Iconic self-made billionaire who turned $5,000 into a global empire through sheer grit and infectious humor. Seeks a confident, grounded partner who celebrates life with laughter.",
-    "agentVoice": "Don't ever shrink yourself for anyone. I want a partner who can laugh at themselves, celebrate my wins, and build a joyful empire together.",
+    "summary": "Hannah sewed her first raincoat at the kitchen table and has the terrible prototype framed on the wall. She is funny, stubborn and quick to celebrate a good mistake.",
+    "agentVoice": "My first ten designs leaked. Ask me about number eleven.",
     "looking_for": "men",
     "lookingFor": "men"
   },
   {
     "id": 15,
-    "name": "Melanie Perkins",
+    "name": "Maya Ellison",
     "gender": "female",
     "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/melanieperkins/",
-    "instagram_url": "https://www.instagram.com/melanieperkins/",
     "photo": "/avatars/15.jpg",
-    "followers": 320000,
-    "isVerified": true,
-    "headline": "CEO and Co-founder at Canva",
-    "location": "Sydney, Australia",
+    "headline": "Started a free design school, windsurfs badly",
+    "location": "Perth, Australia",
     "needs": [
-      "Huge mission alignment",
+      "A shared sense of purpose",
       "Grounded humility despite immense impact",
-      "Love for outdoor adventures like kitesurfing",
+      "Love for outdoor adventures",
       "Shared vision to empower humanity"
     ],
     "hobbies": [
-      "Kitesurfing in Western Australia",
+      "Windsurfing",
       "Traveling off the beaten path",
       "Sketching product interfaces",
       "Hiking coastal cliffs",
       "Camping under the stars"
     ],
     "interests": [
-      "Democratizing design with AI",
-      "Global philanthropy & two-step pledge",
+      "Design for everyone",
+      "Community fundraising",
       "Educational equity",
       "Product design systems",
       "Sustainability"
@@ -922,9 +331,9 @@
       "Altruistic"
     ],
     "values": [
-      "Being a good human",
+      "Being decent to people",
       "Empowering others",
-      "Setting crazy big goals",
+      "Aiming high",
       "Simplicity"
     ],
     "dealbreakers": [
@@ -940,25 +349,21 @@
       "intellectual": 10,
       "creativity": 10
     },
-    "summary": "Visionary Australian co-founder of Canva who built a multi-billion dollar platform on the philosophy of 'doing the most good we can'. Looks for a grounded, adventurous partner with high emotional agency.",
-    "agentVoice": "If you set crazy big goals and stay deeply kind along the way, magic happens. Let's kitesurf, dream big, and leave the world better than we found it.",
+    "summary": "Maya runs an evening school where anyone can learn design for free. She is calm, ambitious and happiest outdoors, and she wants a partner who is kind when nobody is watching.",
+    "agentVoice": "Dream big, be nice, bring a wetsuit.",
     "looking_for": "men",
     "lookingFor": "men"
   },
   {
     "id": 16,
-    "name": "Whitney Wolfe Herd",
+    "name": "Iris Moreau",
     "gender": "female",
     "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/whitney-wolfe-herd-8b776a38/",
-    "instagram_url": "https://www.instagram.com/whitney/",
     "photo": "/avatars/16.jpg",
-    "followers": 670000,
-    "isVerified": true,
-    "headline": "Founder and Executive Chair at Bumble Inc.",
-    "location": "Austin, Texas, USA",
+    "headline": "Couples counsellor who acts in community theatre",
+    "location": "Lyon, France",
     "needs": [
-      "Deep respect for women making the first move",
+      "Respect for women who go first",
       "Emotional safety and clear communication",
       "Shared passion for healthy relationship dynamics",
       "Family tranquility"
@@ -967,15 +372,15 @@
       "Pilates and trail running",
       "Cooking healthy family dinners",
       "Decorating warm home spaces",
-      "Skiing in Aspen",
+      "Skiing",
       "Reading psychology"
     ],
     "interests": [
-      "Relationship architecture",
-      "Anti-cyberbullying advocacy",
-      "Femtech and family technology",
-      "Equitable dating dynamics",
-      "Venture investing"
+      "How couples talk",
+      "Kinder online spaces",
+      "Health technology",
+      "Fair relationships",
+      "Community theatre"
     ],
     "personality": [
       "Trailblazer",
@@ -1003,103 +408,36 @@
       "intellectual": 9,
       "creativity": 9
     },
-    "summary": "Pioneering founder of Bumble who revolutionized modern romance by putting women in control. Seeks an emotionally intelligent, supportive partner who values mutual respect and direct honesty.",
-    "agentVoice": "The healthiest love begins with kindness and clear respect. I want a partner who communicates with vulnerability and courage.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 17,
-    "name": "Marie Forleo",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/marieforleo/",
-    "instagram_url": "https://www.instagram.com/marieforleo/",
-    "photo": "/avatars/17.jpg",
-    "followers": 820000,
-    "isVerified": true,
-    "headline": "Entrepreneur, NYT Bestselling Author & Host of MarieTV",
-    "location": "New York, USA",
-    "needs": [
-      "High emotional resonance & spiritual depth",
-      "Shared belief that everything is figureoutable",
-      "Dancing through life with joyful energy",
-      "Honest partnership without pretense"
-    ],
-    "hobbies": [
-      "Hip hop dancing",
-      "Reading personal development",
-      "Walking in nature with her dog",
-      "Journaling in sunny spots",
-      "Hosting lively dinner conversations"
-    ],
-    "interests": [
-      "Conscious business building",
-      "Creative intuition",
-      "Mindset reframing",
-      "Holistic wellbeing",
-      "Writing"
-    ],
-    "personality": [
-      "Vibrant",
-      "Wise",
-      "Encouraging",
-      "Fierce",
-      "Humorous"
-    ],
-    "values": [
-      "Everything is figureoutable",
-      "Integrity",
-      "Love in action",
-      "Playful joy"
-    ],
-    "dealbreakers": [
-      "Defeatist helplessness",
-      "Emotional unresponsiveness",
-      "Superficial posturing"
-    ],
-    "loveLanguage": "Words of Affirmation & Quality Time",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 8,
-      "social": 9,
-      "intellectual": 9,
-      "creativity": 10
-    },
-    "summary": "Bestselling author and creator of MarieTV who inspires millions to build a business and life they love. Looks for a self-aware, emotionally grounded partner with an adventurous spirit.",
-    "agentVoice": "Everything is figureoutable when two people are genuinely committed. Let's laugh, dance, and support each other through every chapter.",
+    "summary": "Iris helps couples say the thing they have been avoiding, then plays villains in the local theatre at weekends. She likes honesty, long runs and people who apologise properly.",
+    "agentVoice": "I listen all day. On our date, you're allowed to ask the questions.",
     "looking_for": "men",
     "lookingFor": "men"
   },
   {
     "id": 18,
-    "name": "Mira Murati",
+    "name": "Sofia Mendes",
     "gender": "female",
     "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/mira-murati/",
-    "instagram_url": "https://www.instagram.com/miramurati/",
     "photo": "/avatars/18.jpg",
-    "followers": 410000,
-    "isVerified": true,
-    "headline": "AI Systems Architect, Former Chief Technology Officer at OpenAI",
-    "location": "San Francisco, California, USA",
+    "headline": "Software safety engineer and classical pianist",
+    "location": "Montréal, Canada",
     "needs": [
       "Profound intellectual stimulation",
       "Appreciation for classical music and literature",
-      "Grace under intense media scrutiny",
+      "Grace under pressure",
       "Quiet sanctuary for deep thought"
     ],
     "hobbies": [
-      "Playing classical piano (Chopin, Bach)",
+      "Playing classical piano",
       "Reading philosophical treatises & poetry",
       "Traveling to European historical sites",
       "Espresso craft",
       "Quiet contemplative walks"
     ],
     "interests": [
-      "Artificial general intelligence safety",
-      "Multimodal neural architectures",
-      "Ethics of autonomous systems",
+      "Safe technology",
+      "Machine learning",
+      "Technology ethics",
       "Physics of computation",
       "Philosophy of mind"
     ],
@@ -1129,449 +467,8 @@
       "intellectual": 10,
       "creativity": 9
     },
-    "summary": "The visionary engineering mind behind GPT-4 and DALL-E, blending immense technical intellect with classical cultural depth. Seeks a thoughtful, intellectually sovereign partner.",
-    "agentVoice": "Technology should elevate the best of human consciousness. Let's discuss AI, art, and philosophy in quiet peace.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 19,
-    "name": "Dr. Fei-Fei Li",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/fei-fei-li-4541247/",
-    "instagram_url": "https://www.instagram.com/feifeili/",
-    "photo": "/avatars/19.jpg",
-    "followers": 125000,
-    "isVerified": true,
-    "headline": "Sequoia Professor of Computer Science at Stanford University | Co-Director, Stanford HAI",
-    "location": "Stanford, California, USA",
-    "needs": [
-      "Human-centered compassion",
-      "Dedication to scientific exploration",
-      "Family warmth and filial respect",
-      "Patient, thoughtful dialogue"
-    ],
-    "hobbies": [
-      "Hiking California hills",
-      "Writing memoirs and reflections",
-      "Gardening with family",
-      "Mentoring young scientists",
-      "Tea ceremonies"
-    ],
-    "interests": [
-      "Human-centered AI",
-      "Computer vision & spatial intelligence",
-      "Healthcare AI",
-      "Cognitive neuroscience",
-      "Ethical governance"
-    ],
-    "personality": [
-      "Warm mentor",
-      "Profound thinker",
-      "Humble pioneer",
-      "Compassionate",
-      "Steadfast"
-    ],
-    "values": [
-      "Human dignity",
-      "Scientific curiosity",
-      "Perseverance against the odds",
-      "Family devotion"
-    ],
-    "dealbreakers": [
-      "Arrogance without empathy",
-      "Short-sighted opportunism",
-      "Disrespect towards human vulnerabilities"
-    ],
-    "loveLanguage": "Acts of Service & Quality Time",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 7,
-      "social": 6,
-      "intellectual": 10,
-      "creativity": 9
-    },
-    "summary": "Renowned 'Godmother of AI' whose ImageNet sparked modern deep learning, now guiding AI towards human-centered dignity. Seeks a wise, compassionate partner who values truth and heart.",
-    "agentVoice": "There is nothing artificial about human love and dignity. Let's build a life anchored in empathy, science, and enduring warmth.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 20,
-    "name": "Deepika Padukone",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/deepikapadukone/",
-    "instagram_url": "https://www.instagram.com/deepikapadukone/",
-    "photo": "/avatars/20.jpg",
-    "followers": 79000000,
-    "isVerified": true,
-    "headline": "Founder at 82°E | Mental Health Advocate & Chairperson, Live Love Laugh Foundation",
-    "location": "Mumbai, India",
-    "needs": [
-      "Grounded emotional stability",
-      "Safe space for vulnerability and mental health",
-      "Athletic discipline and fitness dedication",
-      "Quiet sanctuary away from spotlight"
-    ],
-    "hobbies": [
-      "Badminton (former competitive player)",
-      "Meditation & restorative yoga",
-      "Organizing aesthetic home spaces",
-      "Drinking South Indian filter coffee",
-      "Baking"
-    ],
-    "interests": [
-      "Mental health destigmatization",
-      "Holistic self-care rituals",
-      "Cinema & artistic storytelling",
-      "Athletic conditioning",
-      "Sustainable living"
-    ],
-    "personality": [
-      "Graceful",
-      "Vulnerable",
-      "Disciplined",
-      "Warm",
-      "Resilient"
-    ],
-    "values": [
-      "Emotional authenticity",
-      "Physical and mental health",
-      "Kindness",
-      "Grounded humility"
-    ],
-    "dealbreakers": [
-      "Emotional invalidation",
-      "Superficial flashiness",
-      "Disrespect toward mental health struggles"
-    ],
-    "loveLanguage": "Quality Time & Physical Touch",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 7,
-      "social": 7,
-      "intellectual": 8,
-      "creativity": 10
-    },
-    "summary": "Global cinema icon and pioneering mental health advocate who balances immense public grace with grounded vulnerability. Looks for an emotionally mature, athletic, and honest partner.",
-    "agentVoice": "True strength is daring to be vulnerable with the person you love. Let's protect our mental peace and cherish the simple moments.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 21,
-    "name": "Priyanka Chopra",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/priyanka-chopra/",
-    "instagram_url": "https://www.instagram.com/priyankachopra/",
-    "photo": "/avatars/21.jpg",
-    "followers": 91000000,
-    "isVerified": true,
-    "headline": "Global Producer, Entrepreneur & UNICEF Goodwill Ambassador",
-    "location": "Los Angeles, California, USA",
-    "needs": [
-      "Mutual celebration of boundless ambition",
-      "Deep family devotion across cultures",
-      "Spontaneous laughter and romantic gestures",
-      "Rock-solid loyalty"
-    ],
-    "hobbies": [
-      "Hosting global family dinners",
-      "Traveling across continents",
-      "Singing and music jam sessions",
-      "Writing memoirs",
-      "Swimming in the ocean"
-    ],
-    "interests": [
-      "Cross-cultural storytelling",
-      "Philanthropy with UNICEF",
-      "Female empowerment",
-      "Entrepreneurship in beauty and hospitality",
-      "Global music"
-    ],
-    "personality": [
-      "Dynamic",
-      "Warmly charismatic",
-      "Tenacious",
-      "Loving",
-      "Fearless"
-    ],
-    "values": [
-      "Family above all",
-      "Courage to take risks",
-      "Inclusivity",
-      "Unapologetic ambition"
-    ],
-    "dealbreakers": [
-      "Small-minded insecurity",
-      "Jealousy of a partner's success",
-      "Emotional coldness"
-    ],
-    "loveLanguage": "Words of Affirmation & Physical Touch",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 10,
-      "social": 10,
-      "intellectual": 8,
-      "creativity": 10
-    },
-    "summary": "Trailblazing international producer and entrepreneur who bridges Hollywood and Bollywood with infectious energy and family devotion. Seeks a secure, romantic partner with equal fire.",
-    "agentVoice": "Never be afraid of dreaming bigger than everyone else in the room. I want a partner who stands proudly beside me as we take on the world.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 22,
-    "name": "Arianna Huffington",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/ariannahuffington/",
-    "instagram_url": "https://www.instagram.com/ariannahuff/",
-    "photo": "/avatars/22.jpg",
-    "followers": 780000,
-    "isVerified": true,
-    "headline": "Founder & CEO at Thrive Global | Founder of The Huffington Post",
-    "location": "New York, USA",
-    "needs": [
-      "Radical prioritization of sleep and wellbeing",
-      "Greek warmth and hospitality",
-      "Intellectual wit and political acumen",
-      "Zero tolerance for burnout glorification"
-    ],
-    "hobbies": [
-      "Greek island sailing",
-      "Deep 8-hour sleep rituals",
-      "Hosting philosophical salons",
-      "Walking while phone-free",
-      "Reading ancient Greek poetry"
-    ],
-    "interests": [
-      "End-of-burnout revolution",
-      "Sleep science and cognitive renewal",
-      "Media innovation",
-      "Philosophy of thriving",
-      "Global policy"
-    ],
-    "personality": [
-      "Effervescent",
-      "Wise",
-      "Warm maternal strength",
-      "Witty",
-      "Persuasive"
-    ],
-    "values": [
-      "Wellbeing as non-negotiable",
-      "Wisdom over metrics",
-      "Hospitality",
-      "Human connection"
-    ],
-    "dealbreakers": [
-      "Workaholics who brag about lack of sleep",
-      "Emotional cynicism",
-      "Neglecting health"
-    ],
-    "loveLanguage": "Acts of Service & Quality Time",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 8,
-      "social": 9,
-      "intellectual": 10,
-      "creativity": 9
-    },
-    "summary": "Legendary media founder and wellbeing advocate leading the global movement to end burnout. Seeks an emotionally wise, intellectual partner who values deep rest and rich conversation.",
-    "agentVoice": "Burnout is not a badge of honor. Let's sleep 8 hours, savor Mediterranean feasts, and live a life of profound joy.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 23,
-    "name": "Reshma Saujani",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/reshma-saujani/",
-    "instagram_url": "https://www.instagram.com/reshmasaujani/",
-    "photo": "/avatars/23.jpg",
-    "followers": 320000,
-    "isVerified": true,
-    "headline": "Founder & CEO of Moms First | Founder of Girls Who Code",
-    "location": "New York, USA",
-    "needs": [
-      "Equal emotional labor in partnership",
-      "Bravery over perfection",
-      "Shared activism for equity",
-      "Vulnerability and deep humor"
-    ],
-    "hobbies": [
-      "Running New York city parks",
-      "Advocating for paid family leave",
-      "Weekend baking with her kids",
-      "Reading feminist sociology",
-      "Yoga"
-    ],
-    "interests": [
-      "Teach girls bravery, not perfection",
-      "Moms First policy reform",
-      "Tech equity",
-      "Public leadership",
-      "Parenting support networks"
-    ],
-    "personality": [
-      "Courageous",
-      "Uncompromisingly authentic",
-      "Warm",
-      "Fierce advocate",
-      "Inspiring"
-    ],
-    "values": [
-      "Brave, not perfect",
-      "Gender equality",
-      "Community solidarity",
-      "Resilience"
-    ],
-    "dealbreakers": [
-      "Partners who expect traditional domestic servitude",
-      "Fear of failure",
-      "Indifference to social equity"
-    ],
-    "loveLanguage": "Words of Affirmation & Acts of Service",
-    "lifestyleScore": {
-      "ambition": 10,
-      "adventure": 7,
-      "social": 9,
-      "intellectual": 9,
-      "creativity": 8
-    },
-    "summary": "Visionary founder of Girls Who Code and Moms First teaching the world to be brave rather than perfect. Seeks a genuinely egalitarian partner with moral backbone and warm humor.",
-    "agentVoice": "Perfection is a trap; bravery is freedom. Let's be brave together, fight for what matters, and love without fear.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 24,
-    "name": "Gwyneth Paltrow",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/gwynethpaltrow/",
-    "instagram_url": "https://www.instagram.com/gwynethpaltrow/",
-    "photo": "/avatars/24.jpg",
-    "followers": 8400000,
-    "isVerified": true,
-    "headline": "Founder & CEO at goop.com",
-    "location": "Los Angeles, California, USA",
-    "needs": [
-      "Holistic wellness resonance",
-      "Conscious uncoupling maturity in conflict",
-      "Shared enjoyment of clean culinary craft",
-      "Emotional vulnerability"
-    ],
-    "hobbies": [
-      "Cooking clean gourmet recipes",
-      "Infrared sauna sessions",
-      "Hiking Santa Monica mountains",
-      "Testing novel clean beauty botanicals",
-      "Interior curation"
-    ],
-    "interests": [
-      "Functional medicine & gut health",
-      "Clean lifestyle innovation",
-      "Erotic wellness destigmatization",
-      "Artisan gastronomy",
-      "Conscious parenting"
-    ],
-    "personality": [
-      "Unapologetically curious",
-      "Earthy elegance",
-      "Warm",
-      "Direct",
-      "Adventurous"
-    ],
-    "values": [
-      "Conscious intimacy",
-      "Bodily autonomy & wellness",
-      "Aesthetic beauty",
-      "Radical authenticity"
-    ],
-    "dealbreakers": [
-      "Closed-minded skepticism toward holistic wellness",
-      "Emotional cowardice",
-      "Messiness with boundaries"
-    ],
-    "loveLanguage": "Physical Touch & Quality Time",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 8,
-      "social": 8,
-      "intellectual": 8,
-      "creativity": 10
-    },
-    "summary": "Oscar-winning actress turned wellness titan who built goop into a pioneer of clean living and conscious relationships. Looks for an emotionally self-aware, wellness-minded partner.",
-    "agentVoice": "Conscious love requires showing up fully without defense mechanisms. Let's eat clean food, embrace vulnerability, and thrive.",
-    "looking_for": "men",
-    "lookingFor": "men"
-  },
-  {
-    "id": 25,
-    "name": "Jessica Alba",
-    "gender": "female",
-    "seeking": "men",
-    "linkedin_url": "https://www.linkedin.com/in/jessica-alba-85880b43/",
-    "instagram_url": "https://www.instagram.com/jessicaalba/",
-    "photo": "/avatars/25.jpg",
-    "followers": 20600000,
-    "isVerified": true,
-    "headline": "Founder & Chief Creative Officer at The Honest Company",
-    "location": "Los Angeles, California, USA",
-    "needs": [
-      "Grounded family first dedication",
-      "Unconditional support for a female founder",
-      "Shared passion for healthy clean living",
-      "Fun-loving lightness and laughter"
-    ],
-    "hobbies": [
-      "Hosting outdoor family barbecues",
-      "Dance workouts with friends",
-      "Curating clean home products",
-      "Traveling to beaches",
-      "Gardening herbs"
-    ],
-    "interests": [
-      "Clean consumer products",
-      "Nontoxic living",
-      "Female leadership in public companies",
-      "Latina representation",
-      "Parenting rituals"
-    ],
-    "personality": [
-      "Grounded",
-      "Hardworking",
-      "Warm motherly heart",
-      "Lighthearted",
-      "Tenacious"
-    ],
-    "values": [
-      "Health & safety for families",
-      "Honesty above all",
-      "Unpretentious warmth",
-      "Hard work"
-    ],
-    "dealbreakers": [
-      "Dishonesty or deceit",
-      "Superficial Hollywood pretense",
-      "Lack of work ethic"
-    ],
-    "loveLanguage": "Acts of Service & Physical Touch",
-    "lifestyleScore": {
-      "ambition": 9,
-      "adventure": 7,
-      "social": 8,
-      "intellectual": 8,
-      "creativity": 9
-    },
-    "summary": "Beloved entrepreneur who built The Honest Company into an ethical consumer giant while maintaining deep family warmth. Seeks a secure, honest partner who loves family and laughter.",
-    "agentVoice": "Honesty and family are everything. I want a partner who is completely real with me, works hard, and makes life joyful.",
+    "summary": "Sofia checks that complicated software does what it promises, and plays the piano to switch off afterwards. She is private, precise and quietly very funny.",
+    "agentVoice": "I'll play you something slow. You tell me what it reminds you of.",
     "looking_for": "men",
     "lookingFor": "men"
   }

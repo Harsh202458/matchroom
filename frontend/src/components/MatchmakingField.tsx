@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { sounds } from '../utils/sound';
-import { isPairEligible } from '../utils/matching';
+import { isEligiblePair } from '../utils/matching';
+import { loadMatches } from '../utils/data';
 import SocialBadges from './SocialBadges';
+import { avatarUrl } from '../utils/paths';
 
 export interface PersonNode {
   id: number | string;
@@ -27,6 +30,8 @@ export interface PersonNode {
   unknown_factors?: string[];
   linkedin_url?: string;
   instagram_url?: string;
+  isVerified?: boolean; // agents created before readFrom existed
+  readFrom?: string[];
 }
 
 interface MatchmakingFieldProps {
@@ -50,27 +55,51 @@ export default function MatchmakingField({
 }: MatchmakingFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoveredNode, setHoveredNode] = useState<PersonNode | null>(null);
-  const [hoverPos, setHoverPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  // Hover card is moved by writing to the DOM directly: no React render per mouse move
+  const hoverCardRef = useRef<HTMLDivElement | null>(null);
+  const hoverPosRef = useRef({ x: 0, y: 0 });
   const [activeToast, setActiveToast] = useState<{ pA: string; pB: string; score: number } | null>(null);
 
   // Synchronous refs for 60fps rendering without React re-render lag
   const hoveredIdRef = useRef<number | string | null>(null);
-  const selectedPersonIdRef = useRef<number | string | null>(selectedPersonId || null);
-  const cameraRef = useRef({ x: 0, y: 0, scale: 1, targetX: 0, targetY: 0, targetScale: 1 });
-  const mouseRef = useRef({ x: -1000, y: -1000, targetX: -1000, targetY: -1000 });
+  const pausedRef = useRef(false);
+  // Bumped when the window crosses the phone breakpoint, to lay the field out again
+  const [layout, setLayout] = useState(0);
   const scrollYRef = useRef(0);
   const scrollProgressRef = useRef(0);
 
   useEffect(() => {
-    selectedPersonIdRef.current = selectedPersonId || null;
+    pausedRef.current = Boolean(selectedPersonId);
   }, [selectedPersonId]);
 
-  const handleNodeClick = useCallback((person: PersonNode) => {
-    sounds.playClick();
-    if (onSelectPerson) {
-      onSelectPerson(person);
-    }
+  // Keep the latest callback in a ref. Depending on it directly rebuilt the whole
+  // canvas (nodes, timers, images) every time the parent re-rendered.
+  const onSelectRef = useRef(onSelectPerson);
+  useEffect(() => {
+    onSelectRef.current = onSelectPerson;
   }, [onSelectPerson]);
+
+  const placeHoverCard = () => {
+    const el = hoverCardRef.current;
+    if (!el) return;
+    const { x, y } = hoverPosRef.current;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const gap = 40;
+    const fitsRight = x + gap + w < window.innerWidth - 8;
+    const fitsLeft = x - gap - w > 8;
+    // Beside the photo where there is room, otherwise (phones) above or below it
+    const toLeft = fitsLeft && (!fitsRight || x < window.innerWidth / 2); // away from the headline if possible
+    const left = toLeft ? x - gap - w : fitsRight ? x + gap : Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2));
+    const top = fitsRight || fitsLeft ? y - h / 2 : y - h - gap > 84 ? y - h - gap : y + gap;
+    el.style.left = `${left}px`;
+    el.style.top = `${Math.max(84, Math.min(window.innerHeight - h - 12, top))}px`;
+  };
+
+  // Position the card as soon as it mounts
+  useEffect(() => {
+    if (hoveredNode) placeHoverCard();
+  }, [hoveredNode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -87,11 +116,30 @@ export default function MatchmakingField({
     const handleScroll = () => {
       const sy = window.scrollY || 0;
       scrollYRef.current = sy;
+      // The notice belongs to the hero: never leave it over the text further down
+      if (sy > window.innerHeight * 0.5) setActiveToast(null);
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollProgressRef.current = Math.min(1, Math.max(0, sy / maxScroll));
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+
+    /**
+     * Where photos may be, in page coordinates, measured from the real hero:
+     * phones get a reserved band ([data-field-zone]); wider screens get everything
+     * between the navbar and the fold except the hero text ([data-keep-clear]).
+     */
+    let zone = { left: 0, top: 90, right: window.innerWidth, bottom: window.innerHeight };
+    let clear: { left: number; top: number; right: number; bottom: number } | null = null;
+    const pageRect = (el: Element | null) => {
+      const b = el?.getBoundingClientRect();
+      return b && b.width ? { left: b.left, top: b.top + window.scrollY, right: b.right, bottom: b.bottom + window.scrollY } : null;
+    };
+    const measure = () => {
+      const band = isMobile ? pageRect(document.querySelector('[data-field-zone]')) : null;
+      zone = band ?? { left: 0, top: 90, right: window.innerWidth, bottom: window.innerHeight };
+      clear = band ? null : pageRect(document.querySelector('[data-keep-clear]'));
+    };
 
     // Handle DPR capped to 1.5 to guarantee 60fps without GPU throttling
     const updateSize = () => {
@@ -104,6 +152,8 @@ export default function MatchmakingField({
       canvas.style.height = `${h}px`;
       ctx.resetTransform?.();
       ctx.scale(dpr, dpr);
+      if (w < 768 !== isMobile) setLayout(n => n + 1);
+      measure();
     };
     updateSize();
     window.addEventListener('resize', updateSize);
@@ -121,11 +171,13 @@ export default function MatchmakingField({
 
     // If ambient-only, run ultra-light particle loop and return
     if (ambientOnly) {
-      const renderAmbient = () => {
-        if (document.hidden) {
+      let lastAmbient = 0;
+      const renderAmbient = (now: number = performance.now()) => {
+        if (document.hidden || now - lastAmbient < 32) {
           animId = requestAnimationFrame(renderAmbient);
           return;
         }
+        lastAmbient = now;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         ctx.fillStyle = 'rgba(244, 244, 246, 0.1)';
         particles.forEach(p => {
@@ -151,39 +203,34 @@ export default function MatchmakingField({
       };
     }
 
-    // Preload image cache once
+    // Preload image cache once (decode off the main thread where supported)
     const imgCache = new Map<number | string, HTMLImageElement>();
     people.forEach(p => {
-      if (p.photo) {
-        const img = new Image();
-        img.src = p.photo;
-        img.crossOrigin = 'anonymous';
-        imgCache.set(p.id, img);
-      }
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = avatarUrl(p);
+      imgCache.set(p.id, img);
     });
 
-    // Initialize Nodes positioned initially around the perimeter (leaving center clear)
-    const displayPeople = isMobile ? people.slice(0, 12) : people;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const centerX = w / 2;
-    const centerY = h / 2;
-
+    const displayPeople = isMobile ? people.slice(0, 10) : people;
+    const half = Math.ceil(displayPeople.length / 2);
     const nodes = displayPeople.map((person, i) => {
       const angle = (i / displayPeople.length) * Math.PI * 2;
-      const baseDist = Math.min(w, h) * 0.38;
-      const dist = baseDist + ((i % 3) - 1) * 45;
-
+      const midX = (zone.left + zone.right) / 2;
+      const midY = (zone.top + zone.bottom) / 2;
       return {
         id: person.id,
         person,
-        x: centerX + Math.cos(angle) * dist,
-        y: centerY + Math.sin(angle) * dist,
+        // Phones: two rows. Wider screens: a ring around the text.
+        x: isMobile
+          ? zone.left + (((i % half) + 0.5) / half) * (zone.right - zone.left)
+          : midX + Math.cos(angle) * (zone.right - zone.left) * 0.42,
+        y: isMobile
+          ? zone.top + (i < half ? 0.27 : 0.73) * (zone.bottom - zone.top)
+          : midY + Math.sin(angle) * (zone.bottom - zone.top) * 0.42,
         vx: 0,
         vy: 0,
-        depth: 0.15 + (i % 3) * 0.08,
-        radius: isMobile ? 18 : 22,
-        pulse: Math.random() * Math.PI * 2
+        radius: isMobile ? 20 : 22,
       };
     });
 
@@ -191,30 +238,34 @@ export default function MatchmakingField({
     interface ActiveLink {
       source: typeof nodes[0];
       target: typeof nodes[0];
-      score: number;
       drawProgress: number;
       life: number;
     }
     const activeLinks: ActiveLink[] = [];
 
     // Periodic organic connection pairing (every 10s) - ONLY BETWEEN ELIGIBLE PAIRS
-    let pairInterval: NodeJS.Timeout;
+    let pairInterval: ReturnType<typeof setInterval>;
+    let toastTimer: ReturnType<typeof setTimeout> | undefined;
+    let matches: Awaited<ReturnType<typeof loadMatches>> = null;
+    loadMatches().then(m => {
+      matches = m;
+    });
     const triggerPair = () => {
+      if (document.hidden || pausedRef.current || scrollYRef.current > window.innerHeight * 0.5) return;
       if (nodes.length < 2 || prefersReducedMotion) return;
       const idxA = Math.floor(Math.random() * nodes.length);
       const nA = nodes[idxA];
 
-      // Strictly select an eligible opposite-gender partner
-      const eligible = nodes.filter(nB => nB.id !== nA.id && isPairEligible(nA.person, nB.person));
+      // Only pairs that really have a saved date, with that date's score
+      const eligible = nodes.filter(nB => nB.id !== nA.id && isEligiblePair(nA.person, nB.person) && matches?.[nA.id]?.[nB.id]);
       if (eligible.length === 0) return;
 
       const nB = eligible[Math.floor(Math.random() * eligible.length)];
-      const score = Math.floor(84 + Math.random() * 13);
+      const score = matches![nA.id][nB.id].compatibilityScore;
 
       activeLinks.push({
         source: nA,
         target: nB,
-        score,
         drawProgress: 0,
         life: 1.0
       });
@@ -226,7 +277,8 @@ export default function MatchmakingField({
         pB: nB.person.name,
         score
       });
-      setTimeout(() => setActiveToast(null), 3500);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => setActiveToast(null), 3500);
     };
 
     pairInterval = setInterval(triggerPair, 10000);
@@ -234,17 +286,12 @@ export default function MatchmakingField({
 
     // Mouse Tracking (debounced React updates to eliminate render lag)
     const handlePointerMove = (e: PointerEvent) => {
-      mouseRef.current.targetX = e.clientX;
-      mouseRef.current.targetY = e.clientY;
-
       const mx = e.clientX;
       const my = e.clientY;
       let found: typeof nodes[0] | null = null;
 
       for (const n of nodes) {
-        const screenX = (n.x - cameraRef.current.x) * cameraRef.current.scale + (window.innerWidth / 2) * (1 - cameraRef.current.scale);
-        const screenY = (n.y - (scrollYRef.current * n.depth) - cameraRef.current.y) * cameraRef.current.scale + (window.innerHeight / 2) * (1 - cameraRef.current.scale);
-        const d = Math.hypot(screenX - mx, screenY - my);
+        const d = Math.hypot(n.x - mx, n.y - scrollYRef.current - my);
         if (d < n.radius + 14) {
           found = n;
           break;
@@ -259,7 +306,8 @@ export default function MatchmakingField({
       }
 
       if (found) {
-        setHoverPos({ x: mx, y: my });
+        hoverPosRef.current = { x: mx, y: my };
+        placeHoverCard();
       }
     };
 
@@ -267,14 +315,10 @@ export default function MatchmakingField({
       const mx = e.clientX;
       const my = e.clientY;
       for (const n of nodes) {
-        const screenX = (n.x - cameraRef.current.x) * cameraRef.current.scale + (window.innerWidth / 2) * (1 - cameraRef.current.scale);
-        const screenY = (n.y - (scrollYRef.current * n.depth) - cameraRef.current.y) * cameraRef.current.scale + (window.innerHeight / 2) * (1 - cameraRef.current.scale);
-        const d = Math.hypot(screenX - mx, screenY - my);
+        const d = Math.hypot(n.x - mx, n.y - scrollYRef.current - my);
         if (d < n.radius + 18) {
-          cameraRef.current.targetX = n.x - window.innerWidth / 2;
-          cameraRef.current.targetY = n.y - (scrollYRef.current * n.depth) - window.innerHeight / 2;
-          cameraRef.current.targetScale = 1.15;
-          handleNodeClick(n.person);
+          sounds.playClick();
+          onSelectRef.current?.(n.person);
           break;
         }
       }
@@ -283,33 +327,96 @@ export default function MatchmakingField({
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     canvas.addEventListener('click', handleCanvasClick);
 
-    // Optimized Render loop (60fps steady)
-    const render = () => {
+    const PAD = 10;
+    const stepNodes = (drift: boolean) => {
+      nodes.forEach((n, i) => {
+        if (drift) {
+          const flowAngle = pseudoNoise(n.x, n.y, time) * Math.PI * 2;
+          n.vx += Math.cos(flowAngle) * 0.02;
+          n.vy += Math.sin(flowAngle) * 0.02;
+        }
+
+        // Photos keep their distance from each other
+        for (let j = i + 1; j < nodes.length; j++) {
+          const other = nodes[j];
+          const dx = n.x - other.x;
+          const dy = n.y - other.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const minDist = n.radius + other.radius + (isMobile ? 8 : 30);
+          if (dist < minDist) {
+            const f = ((minDist - dist) / minDist) * (drift ? 0.1 : 1.5);
+            n.vx += (dx / dist) * f;
+            n.vy += (dy / dist) * f;
+            other.vx -= (dx / dist) * f;
+            other.vy -= (dy / dist) * f;
+          }
+        }
+
+        // A photo under the pointer holds still, so it can be clicked
+        if (drift && n.id === hoveredIdRef.current) {
+          n.vx = 0;
+          n.vy = 0;
+        }
+
+        n.vx *= 0.93;
+        n.vy *= 0.93;
+        n.x += n.vx;
+        n.y += n.vy;
+
+        // Never over the hero text: leave by the nearest side that has room
+        const m = n.radius + PAD;
+        if (clear && n.x > clear.left - m && n.x < clear.right + m && n.y > clear.top - m && n.y < clear.bottom + m) {
+          const exits = [
+            { d: n.x - (clear.left - m), x: clear.left - m, y: n.y },
+            { d: clear.right + m - n.x, x: clear.right + m, y: n.y },
+            { d: n.y - (clear.top - m), x: n.x, y: clear.top - m },
+            { d: clear.bottom + m - n.y, x: n.x, y: clear.bottom + m },
+          ].filter(e => e.x >= zone.left + n.radius && e.x <= zone.right - n.radius && e.y >= zone.top + n.radius && e.y <= zone.bottom - n.radius)
+            .sort((a, b) => a.d - b.d);
+          if (exits[0]) {
+            if (exits[0].x !== n.x) n.vx = 0;
+            else n.vy = 0;
+            n.x = exits[0].x;
+            n.y = exits[0].y;
+          }
+        }
+
+        const edge = n.radius + 4;
+        if (n.x < zone.left + edge) { n.x = zone.left + edge; n.vx = Math.abs(n.vx) * 0.5; }
+        if (n.x > zone.right - edge) { n.x = zone.right - edge; n.vx = -Math.abs(n.vx) * 0.5; }
+        if (n.y < zone.top + edge) { n.y = zone.top + edge; n.vy = Math.abs(n.vy) * 0.5; }
+        if (n.y > zone.bottom - edge) { n.y = zone.bottom - edge; n.vy = -Math.abs(n.vy) * 0.5; }
+      });
+    };
+
+    // Settle before the first frame, and again when the hero's own size changes
+    const settle = () => {
+      measure();
+      for (let i = 0; i < 160; i++) stepNodes(false);
+    };
+    settle();
+    const heroObserver = new ResizeObserver(settle);
+    document.querySelectorAll('[data-keep-clear], [data-field-zone]').forEach(el => heroObserver.observe(el));
+
+    // Render loop. Once the hero has scrolled away only particles are left,
+    // so it drops to ~20fps to leave the main thread free for scrolling.
+    let lastFrame = 0;
+    const render = (now: number = performance.now()) => {
       if (document.hidden) {
         animId = requestAnimationFrame(render);
         return;
       }
+      const behindContent = scrollYRef.current > window.innerHeight * 0.9;
+      if (behindContent && now - lastFrame < 48) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrame = now;
 
       time += prefersReducedMotion ? 0 : 0.006;
 
-      // Mouse lerp
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.08;
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.08;
-
-      // Camera lerp tied to scroll & target
-      const cam = cameraRef.current;
-      if (selectedPersonIdRef.current === null) {
-        cam.targetY = scrollYRef.current * 0.12;
-        cam.targetScale = Math.max(0.92, 1.0 - scrollProgressRef.current * 0.08);
-      }
-      cam.x += (cam.targetX - cam.x) * 0.05;
-      cam.y += (cam.targetY - cam.y) * 0.05;
-      cam.scale += (cam.targetScale - cam.scale) * 0.05;
-
       const curW = window.innerWidth;
       const curH = window.innerHeight;
-      const curCenterX = curW / 2;
-      const curCenterY = curH / 2;
 
       ctx.clearRect(0, 0, curW, curH);
 
@@ -335,70 +442,7 @@ export default function MatchmakingField({
         ctx.fillRect(0, 0, curW, curH);
       }
 
-      // 2. Physics & Node Movement with Anti-Overlap Forces
-      const minCenterDist = isMobile ? 180 : 310; // Hero text exclusion zone
-
-      nodes.forEach((n, i) => {
-        if (!prefersReducedMotion) {
-          // Flow drift
-          const flowAngle = pseudoNoise(n.x, n.y, time) * Math.PI * 2;
-          n.vx += Math.cos(flowAngle) * 0.02;
-          n.vy += Math.sin(flowAngle) * 0.02;
-
-          // Repulsion from screen center (protects hero text from being obscured)
-          const cdx = n.x - curCenterX;
-          const cdy = n.y - curCenterY;
-          const cDist = Math.hypot(cdx, cdy);
-          if (cDist < minCenterDist && cDist > 0) {
-            const push = ((minCenterDist - cDist) / minCenterDist) * 0.12;
-            n.vx += (cdx / cDist) * push;
-            n.vy += (cdy / cDist) * push;
-          }
-
-          // Node-to-node collision repulsion (guarantees nodes NEVER overlap each other)
-          for (let j = i + 1; j < nodes.length; j++) {
-            const other = nodes[j];
-            const dx = n.x - other.x;
-            const dy = n.y - other.y;
-            const dist = Math.hypot(dx, dy);
-            const minDist = n.radius + other.radius + 38;
-            if (dist < minDist && dist > 0) {
-              const repelForce = ((minDist - dist) / minDist) * 0.08;
-              const rfx = (dx / dist) * repelForce;
-              const rfy = (dy / dist) * repelForce;
-              n.vx += rfx;
-              n.vy += rfy;
-              other.vx -= rfx;
-              other.vy -= rfy;
-            }
-          }
-
-          // Pointer parallax repulsion
-          const mdx = n.x - mouseRef.current.x;
-          const mdy = n.y - mouseRef.current.y;
-          const mDist = Math.hypot(mdx, mdy);
-          if (mDist < 110 && mDist > 0) {
-            const push = ((110 - mDist) / 110) * 0.4;
-            n.vx += (mdx / mDist) * push;
-            n.vy += (mdy / mDist) * push;
-          }
-
-          // Damping & Position update
-          n.vx *= 0.93;
-          n.vy *= 0.93;
-          n.x += n.vx;
-          n.y += n.vy;
-
-          // Boundary containment
-          const pad = 65;
-          if (n.x < pad) { n.x = pad; n.vx = Math.abs(n.vx) * 0.5; }
-          if (n.x > curW - pad) { n.x = curW - pad; n.vx = -Math.abs(n.vx) * 0.5; }
-          if (n.y < pad) { n.y = pad; n.vy = Math.abs(n.vy) * 0.5; }
-          if (n.y > curH - pad) { n.y = curH - pad; n.vy = -Math.abs(n.vy) * 0.5; }
-        }
-
-        n.pulse += 0.04;
-      });
+      if (!prefersReducedMotion && !behindContent) stepNodes(true);
 
       // 3. Draw Active Links
       for (let i = activeLinks.length - 1; i >= 0; i--) {
@@ -414,10 +458,10 @@ export default function MatchmakingField({
           continue;
         }
 
-        const x1 = (link.source.x - cam.x) * cam.scale + curCenterX * (1 - cam.scale);
-        const y1 = (link.source.y - (scrollYRef.current * link.source.depth) - cam.y) * cam.scale + curCenterY * (1 - cam.scale);
-        const x2 = (link.target.x - cam.x) * cam.scale + curCenterX * (1 - cam.scale);
-        const y2 = (link.target.y - (scrollYRef.current * link.target.depth) - cam.y) * cam.scale + curCenterY * (1 - cam.scale);
+        const x1 = link.source.x;
+        const y1 = link.source.y - scrollYRef.current;
+        const x2 = link.target.x;
+        const y2 = link.target.y - scrollYRef.current;
         const midX = (x1 + x2) / 2;
         const midY = (y1 + y2) / 2 - 20;
 
@@ -431,14 +475,6 @@ export default function MatchmakingField({
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Midpoint badge
-        if (link.drawProgress > 0.7) {
-          ctx.font = '600 11px monospace';
-          ctx.fillStyle = `rgba(232, 121, 249, ${alpha})`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(`${link.score}%`, midX, midY + 6);
-        }
         ctx.restore();
       }
 
@@ -452,8 +488,10 @@ export default function MatchmakingField({
         const r = n.radius * scale;
         const nodeAlpha = isAnyHovered ? (isHovered ? 1.0 : 0.25) : 1.0;
 
-        const drawX = (n.x - cam.x) * cam.scale + curCenterX * (1 - cam.scale);
-        const drawY = (n.y - (scrollYRef.current * n.depth) - cam.y) * cam.scale + curCenterY * (1 - cam.scale);
+        // The field is part of the hero: it scrolls away with it instead of sliding under the text below
+        const drawX = n.x;
+        const drawY = n.y - scrollYRef.current;
+        if (drawY < -40 || drawY > curH + 40) return;
 
         ctx.save();
         ctx.globalAlpha = nodeAlpha;
@@ -510,47 +548,46 @@ export default function MatchmakingField({
 
     return () => {
       cancelAnimationFrame(animId);
+      heroObserver.disconnect();
       clearInterval(pairInterval);
       clearTimeout(initialPairTimeout);
+      clearTimeout(toastTimer);
       window.removeEventListener('resize', updateSize);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('click', handleCanvasClick);
     };
-  }, [people, ambientOnly, handleNodeClick]);
+  }, [people, ambientOnly, layout]);
 
   return (
     <div className={`fixed inset-0 z-0 overflow-hidden ${ambientOnly ? 'pointer-events-none opacity-25' : 'pointer-events-auto'}`}>
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} className="block w-full h-full" aria-hidden="true" />
 
-      {/* Floating Hover Profile Preview (safely placed to never overlap navbar or go off-screen) */}
-      {!ambientOnly && hoveredNode && (
-        <div
-          className={`fixed z-40 pointer-events-none transform -translate-x-1/2 transition-all duration-100 ${
-            hoverPos.y < 220 ? 'translate-y-8' : '-translate-y-full mb-6'
-          }`}
-          style={{ left: hoverPos.x, top: hoverPos.y }}
-        >
-          <div className="card-panel p-4 min-w-[260px] max-w-[300px] border border-white/15 shadow-2xl backdrop-blur-xl bg-[var(--surface)]/95">
+      {/* Hover preview: in <body>, so it sits above the hero text instead of behind it */}
+      {!ambientOnly && hoveredNode && createPortal(
+        <div ref={hoverCardRef} className="fixed z-40 pointer-events-none left-0 top-0">
+          <div className="card-panel p-4 min-w-[260px] max-w-[300px] border border-white/15 shadow-2xl !bg-[var(--surface)]">
             <div className="flex items-center gap-3 pb-3 border-b border-white/[0.08]">
               <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-white/20">
-                <img src={hoveredNode.photo} alt={hoveredNode.name} className="w-full h-full object-cover" />
+                <img src={avatarUrl(hoveredNode)} alt={hoveredNode.name} className="w-full h-full object-cover" />
               </div>
               <div className="min-w-0">
                 <div className="font-semibold text-sm text-[var(--text)] truncate">{hoveredNode.name}</div>
-                <div className="meta-label text-[10px] text-[var(--text-secondary)] truncate">{hoveredNode.headline}</div>
+                <div className="meta-label text-[11px] text-[var(--text-secondary)] truncate">{hoveredNode.headline}</div>
               </div>
             </div>
 
             <div className="pt-2.5 space-y-1.5">
-              <div className="meta-label text-[9px] text-[var(--violet)] font-bold">AGENT SIGNALS</div>
+              <div className="meta-label text-[11px] text-[var(--violet-text)] font-bold">Interests</div>
               <div className="flex flex-wrap gap-1">
                 {(hoveredNode.interests || []).slice(0, 3).map((item, i) => (
-                  <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/15 text-[var(--text)]">
+                  <span key={i} className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 border border-white/15 text-[var(--text)]">
                     {item}
                   </span>
                 ))}
               </div>
-              <div className="pt-1 pointer-events-auto" onClick={e => e.stopPropagation()}>
+              {/* A preview only: the links are clickable in the profile */}
+              <div className="pt-1 [&_*]:!pointer-events-none">
                 <SocialBadges
                   linkedinUrl={hoveredNode.linkedin_url}
                   instagramUrl={hoveredNode.instagram_url}
@@ -559,23 +596,21 @@ export default function MatchmakingField({
               </div>
             </div>
 
-            <div className="mt-3 pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono">
-              <span className="text-[var(--text-secondary)]">Click to open report</span>
-              <span className="text-[var(--magenta)] font-bold">EXAMINE →</span>
+            <div className="mt-3 pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono">
+              <span className="text-[var(--text-secondary)]">Click to open the profile</span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
       {/* Connection Notification Toast */}
       {!ambientOnly && activeToast && (
-        <div className="fixed top-24 right-8 z-50 animate-fade-in pointer-events-none">
-          <div className="card-panel px-4 py-3 border border-[var(--violet)]/50 flex items-center gap-3 shadow-2xl backdrop-blur-2xl bg-[var(--surface)]/95">
+        <div aria-hidden="true" className="fixed bottom-4 right-4 left-4 sm:left-auto z-30 animate-fade-in pointer-events-none flex justify-center sm:justify-end">
+          <div className="card-panel px-4 py-3 border border-[var(--violet)]/50 flex items-center gap-3 shadow-2xl bg-[var(--surface)]">
             <span className="w-2 h-2 rounded-full bg-[var(--violet)] animate-ping" />
             <div>
-              <div className="meta-label text-[9px] text-[var(--violet)] font-bold tracking-wider">
-                AGENTS DISCOVERED A POTENTIAL MATCH
-              </div>
+              <div className="text-xs text-[var(--violet-text)] font-semibold">From a saved date</div>
               <div className="text-xs text-[var(--text)] mt-0.5 font-medium">
                 {activeToast.pA} <span className="text-[var(--text-secondary)]">×</span> {activeToast.pB}
               </div>

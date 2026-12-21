@@ -7,7 +7,7 @@ export function normalizeLinkedInUrl(url?: string): string {
   if (!url) return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
-  const match = trimmed.match(/linkedin\.com\/in\/([^\/\?#]+)/i);
+  const match = trimmed.match(/linkedin\.com\/in\/([^/?#]+)/i);
   if (match) {
     return `https://www.linkedin.com/in/${match[1]}/`;
   }
@@ -21,7 +21,7 @@ export function normalizeInstagramUrl(url?: string): string {
   if (!url) return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
-  const match = trimmed.match(/instagram\.com\/([^\/\?#]+)/i);
+  const match = trimmed.match(/instagram\.com\/([^/?#]+)/i);
   if (match) {
     return `https://www.instagram.com/${match[1]}/`;
   }
@@ -33,13 +33,13 @@ export function normalizeInstagramUrl(url?: string): string {
 
 export function extractLinkedInSlug(url?: string): string {
   if (!url) return '';
-  const match = url.match(/linkedin\.com\/in\/([^\/\?#]+)/i);
+  const match = url.match(/linkedin\.com\/in\/([^/?#]+)/i);
   return match ? match[1] : '';
 }
 
 export function extractInstagramHandle(url?: string): string {
   if (!url) return '';
-  const match = url.match(/instagram\.com\/([^\/\?#]+)/i);
+  const match = url.match(/instagram\.com\/([^/?#]+)/i);
   return match ? match[1] : '';
 }
 
@@ -65,6 +65,9 @@ export default function SocialBadges({
 
   const isSmall = size === 'sm';
 
+  // Invented characters have no accounts to link to
+  if (!normLi && !normIg) return null;
+
   return (
     <div
       className={`flex flex-wrap items-center gap-2 pointer-events-auto ${className}`}
@@ -78,25 +81,18 @@ export default function SocialBadges({
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className={`rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-[var(--text)] flex items-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
-            isSmall ? 'px-2.5 py-0.5 text-[9px]' : 'px-3 py-1 text-[10px]'
+            isSmall ? 'px-3 min-h-11 text-[11px]' : 'px-3.5 min-h-11 text-xs'
           }`}
-          title={`Open verified LinkedIn profile: ${normLi}`}
+          title={`LinkedIn profile: ${normLi}`}
+          aria-label={`LinkedIn profile ${liSlug ? `in/${liSlug}` : ''} (opens in a new tab)`}
         >
-          <span className="text-[#0077b5] font-bold">LINKEDIN</span>
+          <span className="text-[#5CB3F0] font-bold">LinkedIn</span>
           {showHandles && liSlug && (
-            <span className="text-[var(--text-secondary)] font-medium">in/{liSlug}</span>
+            <span className="text-[var(--text-secondary)] font-medium break-all">in/{liSlug}</span>
           )}
           <ExternalLink size={isSmall ? 10 : 11} className="text-[var(--text-secondary)] shrink-0" />
         </a>
-      ) : (
-        <span
-          className={`rounded-full bg-white/5 border border-white/10 font-mono text-[var(--text-disabled)] ${
-            isSmall ? 'px-2.5 py-0.5 text-[9px]' : 'px-3 py-1 text-[10px]'
-          }`}
-        >
-          LINKEDIN · NOT AVAILABLE
-        </span>
-      )}
+      ) : null}
 
       {/* Instagram Badge */}
       {normIg ? (
@@ -106,25 +102,18 @@ export default function SocialBadges({
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className={`rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-[var(--text)] flex items-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
-            isSmall ? 'px-2.5 py-0.5 text-[9px]' : 'px-3 py-1 text-[10px]'
+            isSmall ? 'px-3 min-h-11 text-[11px]' : 'px-3.5 min-h-11 text-xs'
           }`}
-          title={`Open verified Instagram profile: ${normIg}`}
+          title={`Instagram profile: ${normIg}`}
+          aria-label={`Instagram profile ${igHandle ? `@${igHandle}` : ''} (opens in a new tab)`}
         >
-          <span className="text-[var(--pink)] font-bold">IG</span>
+          <span className="text-[var(--pink)] font-bold">Instagram</span>
           {showHandles && igHandle && (
-            <span className="text-[var(--text-secondary)] font-medium">@{igHandle}</span>
+            <span className="text-[var(--text-secondary)] font-medium break-all">@{igHandle}</span>
           )}
           <ExternalLink size={isSmall ? 10 : 11} className="text-[var(--text-secondary)] shrink-0" />
         </a>
-      ) : (
-        <span
-          className={`rounded-full bg-white/5 border border-white/10 font-mono text-[var(--text-disabled)] ${
-            isSmall ? 'px-2.5 py-0.5 text-[9px]' : 'px-3 py-1 text-[10px]'
-          }`}
-        >
-          INSTAGRAM · NOT AVAILABLE
-        </span>
-      )}
+      ) : null}
     </div>
   );
 }

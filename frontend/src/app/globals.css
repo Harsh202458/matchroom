@@ -13,9 +13,14 @@
   --muted: #B4B4C0;
   --mono-label: #A0A0AE;
   --violet: #8B5CF6;
+  /* Lighter violet for text: ~6.5:1 on --bg (the brand violet is ~3.9:1, too low for small text) */
+  --violet-text: #A78BFA;
   --blue: #3B82F6;
   --magenta: #E879F9;
   --pink: #FDA4C8;
+  /* Button gradient: white text on these is 4.5:1 or better (brand magenta is only 2.5:1) */
+  --violet-btn: #7C3AED;
+  --magenta-btn: #C026D3;
 }
 
 * {
@@ -26,22 +31,20 @@ html, body {
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  /* clip (not hidden) so body never becomes its own scroll container */
+  overflow-x: clip;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle Film Grain / Star Accent Overlay - High performance CSS */
+/* Subtle star-grain overlay. Sits under modals (z-50+) and never takes input. */
 .noise-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  content: "";
+  inset: 0;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 1;
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
   opacity: 0.25;
@@ -79,22 +82,94 @@ html, body {
   color: var(--mono-label);
 }
 
+/* Shared building blocks. In a layer, so utilities on the element still win. */
+@layer components {
+  .page-title {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-size: clamp(30px, 5.5vw, 60px);
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s, filter 0.15s, border-color 0.15s;
+  }
+  .btn:disabled { cursor: not-allowed; opacity: 0.45; }
+  .btn-primary { background: linear-gradient(90deg, var(--violet-btn), var(--magenta-btn)); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.12); }
+  .btn-secondary { background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.55); }
+  .btn-secondary:hover:not(:disabled) { background: rgba(139, 92, 246, 0.28); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
+  .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+  .btn-danger { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.5); color: #FDA4AF; }
+  .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.26); }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .field-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    /* 16px: iOS zooms the page when a smaller field is focused */
+    font-size: 16px;
+  }
+  .field-input::placeholder { color: var(--text-placeholder); }
+  .field-input:focus { border-color: var(--violet); }
+  .field-input[aria-invalid='true'] { border-color: #FB7185; }
+  .tag {
+    display: inline-block;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Scrim & contrast helpers for text over animated field */
 .text-scrim {
   text-shadow: 0 2px 14px rgba(7, 7, 10, 0.95), 0 0 24px rgba(7, 7, 10, 0.85);
 }
 
 .bg-scrim {
-  background: rgba(7, 7, 10, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(7, 7, 10, 0.85);
 }
 
-/* Glass elements */
+/* Glass elements.
+   No backdrop-filter: these sit over a canvas that redraws every frame, and a
+   backdrop blur forces the browser to re-blur them on every frame and scroll. */
 .glass-pill {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--line);
 }
 
@@ -142,4 +217,38 @@ html, body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #2f2f3d;
+}
+
+/* ---------- Utilities used across the app (previously undefined) ---------- */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-left {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.animate-fade-in { animation: fade-in 0.22s ease-out both; }
+.animate-slide-left { animation: slide-left 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: #2f2f3d transparent; }
+
+/* Keep scroll gestures inside modals and side sheets instead of the page behind */
+.overscroll-contain { overscroll-behavior: contain; }
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+[role='dialog']:focus-visible { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

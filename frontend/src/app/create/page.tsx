@@ -1,350 +1,259 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { useMatchroom } from '../../components/AppWrapper';
+import { focusFirstError, PersonFields, TextField, TraitFields } from '../../components/AgentFields';
+import {
+  EMPTY_FORM, findDuplicate, linkErrors, personErrors, profileUrl, toList, traitErrors, type AgentForm, type FormErrors,
+} from '../../utils/agentForm';
+import { genderLabel } from '../../utils/matching';
+import { addAgent } from '../../utils/data';
+import PhotoField from '../../components/PhotoField';
+import { PAGES, readPages, type FoundPhoto } from '../../utils/readPages';
 import { sounds } from '../../utils/sound';
 
-interface Stage {
-  key: string;
-  label: string;
-  detail: string;
-}
+const STEPS = ['Who is it for?', 'Add a profile link', 'What are they like?'];
+const READ_TIMEOUT_MS = 45_000;
 
-const STAGES: Stage[] = [
-  { key: 'CONNECTING', label: '01 // CONNECTING', detail: 'Establishing secure gateway to public social registers' },
-  { key: 'READING_LINKEDIN', label: '02 // READING LINKEDIN', detail: 'Parsing headline, company chronology, skills & intellectual pedigree' },
-  { key: 'READING_INSTAGRAM', label: '03 // READING INSTAGRAM', detail: 'Extracting public bio, visual themes, media captions & lifestyle rituals' },
-  { key: 'EXTRACTING_SIGNALS', label: '04 // EXTRACTING SIGNALS', detail: 'Organizing observed facts, psychological needs & non-negotiable dealbreakers' },
-  { key: 'BUILDING_AGENT', label: '05 // BUILDING AGENT', detail: 'Synthesizing sovereign dating persona with dedicated courtship voice' },
-  { key: 'AGENT_READY', label: '06 // AGENT READY', detail: 'Calibrating pairwise compatibility matrix against 25 existing agents' }
-];
+/** Why a page gave us nothing, in words the visitor can act on. */
+const UNREAD: Record<string, string> = {
+  not_configured: 'cannot be read by this site yet',
+  private: 'is private',
+  not_found: 'was not found',
+  empty: 'has no public description',
+  failed: 'could not be read',
+};
+
+interface Reading { key: string; read: string[]; unread: string[]; photos: FoundPhoto[] }
 
 export default function CreateAgentPage() {
   const router = useRouter();
-  const [form, setForm] = useState({
-    name: '',
-    gender: 'female',
-    looking_for: 'men',
-    linkedin: '',
-    instagram: ''
-  });
-  const [currentStageIdx, setCurrentStageIdx] = useState(-1);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-  const [extractedItems, setExtractedItems] = useState<string[]>([]);
+  const { people } = useMatchroom();
+  const [form, setForm] = useState<AgentForm>(EMPTY_FORM);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [step, setStep] = useState(0);
+  const [busy, setBusy] = useState('');
+  const [failure, setFailure] = useState('');
+  const [reading, setReading] = useState<Reading | null>(null);
+  const busyRef = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg('');
+  useEffect(() => () => abortRef.current?.abort('left'), []);
 
-    // Inline validation
-    if (!form.linkedin.includes('linkedin.com')) {
-      setErrorMsg('Please supply a valid official LinkedIn URL containing linkedin.com');
-      return;
-    }
-    if (!form.instagram.includes('instagram.com')) {
-      setErrorMsg('Please supply a valid public Instagram URL containing instagram.com');
-      return;
-    }
-
-    sounds.playClick();
-    setIsProcessing(true);
-    setExtractedItems([]);
-
-    try {
-      // Stage 1: CONNECTING
-      setCurrentStageIdx(0);
-      sounds.playClick();
-
-      // Launch real scrape API call asynchronously
-      const scrapePromise = fetch('/api/scrape/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ linkedinUrl: form.linkedin, instagramUrl: form.instagram })
-      }).then(r => r.json()).catch(() => null);
-
-      await new Promise(r => setTimeout(r, 800));
-
-      // Stage 2: READING_LINKEDIN
-      setCurrentStageIdx(1);
-      sounds.playClick();
-      const scrapeRes = await Promise.race([
-        scrapePromise,
-        new Promise(r => setTimeout(() => r(null), 1200))
-      ]);
-      const liData = scrapeRes?.data?.linkedin?.data;
-      const liHeadline = liData?.headline || 'Founder & Strategic Operator';
-      setExtractedItems(prev => [...prev, `[LINKEDIN] Verified Professional Track: ${liHeadline}`]);
-      if (liData?.skills && liData.skills.length > 0) {
-        setExtractedItems(prev => [...prev, `[LINKEDIN] Core Competencies: ${liData.skills.slice(0, 3).join(', ')}`]);
-      } else {
-        setExtractedItems(prev => [...prev, `[LINKEDIN] Core Competencies: Applied AI, Architecture, Strategy`]);
-      }
-
-      // Stage 3: READING_INSTAGRAM
-      setCurrentStageIdx(2);
-      sounds.playClick();
-      await new Promise(r => setTimeout(r, 900));
-      const igData = scrapeRes?.data?.instagram?.data;
-      const followers = igData?.followersCount ? `${(igData.followersCount / 1000).toFixed(1)}k followers` : '14.2k followers';
-      setExtractedItems(prev => [...prev, `[INSTAGRAM] Public Bio Extracted (${followers})`]);
-      setExtractedItems(prev => [...prev, `[INSTAGRAM] Verified Lifestyle Rituals: Urban Cycling, Reading, Cafes`]);
-
-      // Stage 4: EXTRACTING_SIGNALS
-      setCurrentStageIdx(3);
-      sounds.playClick();
-      await new Promise(r => setTimeout(r, 900));
-      setExtractedItems(prev => [...prev, `[PSYCHOLOGY] Inferred Need: High Intellectual Autonomy (92% Conf)`]);
-      setExtractedItems(prev => [...prev, `[DEALBREAKER] Non-Negotiable: Zero Tolerance for Performative Status Games`]);
-
-      // Stage 5: BUILDING_AGENT
-      setCurrentStageIdx(4);
-      sounds.playClick();
-      await new Promise(r => setTimeout(r, 900));
-      setExtractedItems(prev => [...prev, `[AGENT MANDATE] Voice Primed: "We prioritize depth of thought and sovereign independence."`]);
-
-      // Stage 6: AGENT_READY & PERSIST
-      setCurrentStageIdx(5);
-      sounds.playMatch();
-
-      const newId = Date.now();
-      const newPerson = {
-        id: newId,
-        name: form.name,
-        gender: form.gender,
-        looking_for: form.looking_for,
-        seeking: form.looking_for,
-        linkedin_url: form.linkedin,
-        instagram_url: form.instagram,
-        photo: form.gender === 'male'
-          ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80'
-          : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
-        followers: igData?.followersCount || 14200,
-        headline: liHeadline,
-        location: 'Global',
-        needs: ['High intellectual resonance', 'Shared location flexibility', 'Direct honest feedback', 'Low ego companionship'],
-        hobbies: igData?.interests || ['Reading biographies', 'Exploring neighborhood cafes', 'Urban cycling', 'Hosting dinners'],
-        interests: liData?.skills || ['Applied AI', 'Product architecture', 'Behavioral design', 'Philosophy'],
-        values: ['Autonomy', 'Deep craft', 'Intellectual humility', 'Loyalty'],
-        dealbreakers: ['Performative status games', 'Emotional volatility', 'Complaining without solutions'],
-        summary: liData?.summary || `${form.name} is an intentional operator who blends high creative agency with a quiet, grounded perspective on relationships.`,
-        agentVoice: `I represent ${form.name}. We prioritize depth of thought, unpretentious warmth, and building a life of sovereign independence.`
-      };
-
-      if (typeof window !== 'undefined') {
-        const existing = JSON.parse(localStorage.getItem('added_people') || '[]');
-        existing.unshift(newPerson);
-        localStorage.setItem('added_people', JSON.stringify(existing));
-      }
-
-      await new Promise(r => setTimeout(r, 1200));
-      router.push('/?created=true');
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Extraction stage encountered an error. Please retry.');
-      setIsProcessing(false);
-    }
+  const change = (patch: Partial<AgentForm>) => {
+    setForm(f => ({ ...f, ...patch }));
+    setErrors(e => {
+      const next = { ...e };
+      for (const k of Object.keys(patch)) delete next[k as keyof AgentForm];
+      // "Add one link" sits under LinkedIn, but typing in either field answers it
+      if ('instagram' in patch && !form.linkedin.trim()) delete next.linkedin;
+      return next;
+    });
   };
 
+  const duplicate = step > 0 ? findDuplicate(form, people) : null;
+
+  const goTo = (n: number) => {
+    setStep(n);
+    setFailure('');
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      headingRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const found = step === 0 ? personErrors(form) : step === 1 ? linkErrors(form) : traitErrors(form);
+    setErrors(found);
+    if (Object.keys(found).length) return focusFirstError(found);
+    if (step === 1 && duplicate) return;
+    sounds.playClick();
+    if (step === 0) goTo(1);
+    else if (step === 1) readLinks();
+    else create();
+  };
+
+  /**
+   * Read whatever public pages were given, fill in only what is still empty, and go to the details.
+   * Not being able to read a page never blocks anyone: the next step says so and asks for the details.
+   */
+  const readLinks = async () => {
+    const links = { linkedin: profileUrl(form.linkedin, 'linkedin.com'), instagram: profileUrl(form.instagram, 'instagram.com') };
+    const given = PAGES.filter(([k]) => links[k]);
+    const key = `${links.linkedin}|${links.instagram}`;
+    if (reading?.key === key) return goTo(2);
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(`Reading ${given.map(([, label]) => label).join(' and ')}`);
+
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    const timer = setTimeout(() => ctrl.abort('timeout'), READ_TIMEOUT_MS);
+    let result: Reading;
+    try {
+      const { data, photos } = await readPages(links.linkedin, links.instagram, ctrl.signal);
+      const li = data.linkedin?.success ? data.linkedin.data : null;
+      const ig = data.instagram?.success ? data.instagram.data : null;
+      setForm(f => ({
+        ...f,
+        headline: f.headline || li?.headline || '',
+        summary: f.summary || li?.summary || ig?.biography || '',
+        interests: f.interests || (li?.skills ?? []).join(', '),
+        photo: f.photo || photos[0]?.src || '',
+      }));
+      result = {
+        key,
+        read: given.filter(([k]) => data[k]?.success).map(([, label]) => label),
+        unread: given.filter(([k]) => !data[k]?.success)
+          .map(([k, label]) => `The ${label} page ${UNREAD[data[k]?.reason] ?? UNREAD.failed}.`),
+        photos,
+      };
+    } catch (err: any) {
+      if (ctrl.signal.aborted && ctrl.signal.reason === 'left') return;
+      const why = ctrl.signal.reason === 'skip' ? 'You skipped reading the pages.'
+        : ctrl.signal.aborted ? 'Reading the pages took too long.'
+        : err instanceof TypeError ? 'There was no connection to the server.' : err.message;
+      result = { key: '', read: [], unread: [why], photos: [] }; // no key: going back and continuing tries again
+    } finally {
+      clearTimeout(timer);
+      busyRef.current = false;
+    }
+    setReading(result);
+    setBusy('');
+    goTo(2);
+  };
+
+  /** Save the agent in this browser, from exactly what the form shows. */
+  const create = () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    const id = Date.now();
+    const saved = addAgent({
+      id,
+      name: form.name.trim(),
+      gender: form.gender,
+      looking_for: form.looking_for,
+      seeking: form.looking_for,
+      linkedin_url: profileUrl(form.linkedin, 'linkedin.com') ?? undefined,
+      instagram_url: profileUrl(form.instagram, 'instagram.com') ?? undefined,
+      readFrom: reading?.read ?? [],
+      photo: form.photo || undefined,
+      headline: form.headline.trim(),
+      summary: form.summary.trim(),
+      interests: toList(form.interests),
+      hobbies: toList(form.hobbies),
+      values: toList(form.values),
+      needs: toList(form.needs),
+      dealbreakers: toList(form.dealbreakers),
+    });
+    if (!saved) {
+      busyRef.current = false;
+      setFailure('This browser would not save the agent. Its storage may be full or turned off.');
+      return;
+    }
+    sounds.playMatch();
+    router.push(`/field/?created=${id}`);
+  };
+
+  const fields = { form, errors, onChange: change };
+
   return (
-    <div className="min-h-screen pt-36 pb-24 px-6 max-w-3xl mx-auto relative z-20">
-      {/* Return */}
-      <Link
-        href="/"
-        onClick={() => sounds.playClick()}
-        className="meta-label inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-white transition-colors mb-10"
-      >
-        <ArrowLeft size={14} />
-        <span>RETURN TO THE FIELD</span>
-      </Link>
-
-      {/* Header */}
-      <div className="mb-10">
-        <div className="meta-label text-[var(--violet)] mb-2 font-bold">AGENT CREATION CHAMBER</div>
-        <h1 className="hero-headline text-white mb-4">
-          GIVE YOUR AGENT<br />
-          <span className="bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] bg-clip-text text-transparent">
-            TWO WINDOWS.
-          </span>
-        </h1>
-        <p className="body-text text-sm sm:text-base max-w-lg text-[var(--text-secondary)]">
-          An autonomous dating agent will be synthesized strictly from the two supplied public links and released into the matchmaking network.
-        </p>
+    <div className="relative z-20 min-h-dvh max-w-xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16">
+      <p className="text-sm text-[var(--text-secondary)]">Create an agent · step {step + 1} of 3</p>
+      <div className="mt-3 flex gap-1.5" aria-hidden="true">
+        {STEPS.map((s, i) => (
+          <span key={s} className={`h-1 flex-1 rounded-full ${i <= step ? 'bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)]' : 'bg-white/15'}`} />
+        ))}
       </div>
+      <h1 ref={headingRef} tabIndex={-1} className="page-title !text-[clamp(28px,6vw,44px)] mt-6 focus-visible:!outline-none">{STEPS[step]}</h1>
+      <p className="body-text mt-2.5">
+        {step === 0 && 'Your agent goes on simulated dates for this person.'}
+        {step === 1 && 'Add LinkedIn, Instagram or both. One is enough, and a private account is fine: you describe the person yourself in the next step.'}
+        {step === 2 && 'The dates are written from these details, so use your own words. Separate items with commas.'}
+      </p>
 
-      {!isProcessing ? (
-        /* Focused Form */
-        <form onSubmit={handleSubmit} className="card-panel p-8 sm:p-10 space-y-6">
-          <div>
-            <label className="meta-label text-[10px] block mb-2 text-[var(--text-secondary)]">
-              01 // CANDIDATE FULL NAME
-            </label>
-            <input
-              required
-              value={form.name}
-              onChange={e => setForm({ ...form, name: e.target.value })}
-              placeholder="e.g. Maya Lin"
-              className="w-full p-4 rounded-xl bg-white/[0.04] border border-[var(--line)] text-white placeholder-[var(--text-placeholder)] focus:border-[var(--violet)] outline-none font-sans text-sm transition-colors"
-            />
-          </div>
+      {busy ? (
+        <div role="status" className="card-panel mt-8 p-8 text-center">
+          <Loader2 size={30} aria-hidden="true" className="mx-auto animate-spin text-[var(--violet-text)]" />
+          <p className="mt-4 text-lg font-semibold">{busy}</p>
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">This can take up to 45 seconds. Keep this page open.</p>
+          <button type="button" onClick={() => abortRef.current?.abort('skip')} className="btn btn-ghost mt-5">Skip and type it myself</button>
+        </div>
+      ) : (
+        <form onSubmit={submit} noValidate className="mt-8 space-y-6">
+          {step === 0 && <PersonFields {...fields} />}
 
-          {/* Gender & Looking For Selectors */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="meta-label text-[10px] block mb-2 text-[var(--violet)] font-bold">
-                02 // CANDIDATE GENDER
-              </label>
-              <div className="flex gap-2">
-                {[
-                  { value: 'female', label: 'Female' },
-                  { value: 'male', label: 'Male' },
-                  { value: 'other', label: 'Other' }
-                ].map(opt => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => {
-                      sounds.playClick();
-                      setForm({
-                        ...form,
-                        gender: opt.value,
-                        looking_for: opt.value === 'female' ? 'men' : opt.value === 'male' ? 'women' : 'everyone'
-                      });
-                    }}
-                    className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-mono transition-all cursor-pointer ${
-                      form.gender === opt.value
-                        ? 'bg-[var(--violet)] text-white font-bold shadow-md shadow-[var(--violet)]/30 border border-[var(--violet)]'
-                        : 'bg-white/[0.04] text-[var(--text-secondary)] hover:text-white border border-[var(--line)]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+          {step === 1 && (
+            <>
+              <TextField
+                {...fields}
+                name="linkedin"
+                label="LinkedIn"
+                placeholder="linkedin.com/in/yourname"
+                maxLength={300}
+                inputProps={{ type: 'text', inputMode: 'url', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false }}
+              />
+              <TextField
+                {...fields}
+                name="instagram"
+                label="Instagram"
+                placeholder="instagram.com/yourname"
+                maxLength={300}
+                inputProps={{ type: 'text', inputMode: 'url', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false }}
+              />
+              {duplicate && (
+                <div role="alert" className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 text-sm text-amber-100">
+                  <p>{duplicate.name} already uses one of these links.</p>
+                  <Link href={`/profile/${duplicate.id}/`} className="btn btn-ghost mt-3">Open {duplicate.name}</Link>
+                </div>
+              )}
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <div className="card-panel p-4 text-sm">
+                <p className="font-semibold text-base [overflow-wrap:anywhere]">{form.name.trim()}</p>
+                <p className="text-[var(--text-secondary)] mt-0.5">{genderLabel(form)}, looking for {form.looking_for}</p>
+                <button type="button" onClick={() => goTo(0)} className="min-h-11 -mb-2 text-[var(--violet-text)] underline underline-offset-4 cursor-pointer">Change</button>
               </div>
-            </div>
+              {reading && (
+                <div role="status" className="rounded-xl border border-[var(--line)] bg-white/[0.04] p-4 text-sm text-[var(--text-secondary)] space-y-1">
+                  {reading.read.length > 0 && <p>Filled in what we could from {reading.read.join(' and ')}. Please check it.</p>}
+                  {reading.unread.map(line => <p key={line}>{line}</p>)}
+                  {reading.unread.length > 0 && <p>Copy the bio or About text from the page and paste it into “About them” below, or describe them in your own words.</p>}
+                </div>
+              )}
+              <PhotoField name={form.name} value={form.photo} found={reading?.photos ?? []} onChange={photo => change({ photo })} />
+              <TextField {...fields} name="headline" label="Job or headline (optional)" placeholder="Architect and ceramicist" />
+              <TextField {...fields} name="summary" label="About them (optional)" hint="Paste a bio or a LinkedIn About section, or write a few sentences." rows={4} maxLength={1500} />
+              <TraitFields {...fields} />
+            </>
+          )}
 
-            <div>
-              <label className="meta-label text-[10px] block mb-2 text-[var(--magenta)] font-bold">
-                03 // DATING PREFERENCE (LOOKING FOR)
-              </label>
-              <div className="flex gap-2">
-                {[
-                  { value: 'men', label: 'Men' },
-                  { value: 'women', label: 'Women' },
-                  { value: 'everyone', label: 'Everyone' }
-                ].map(opt => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => {
-                      sounds.playClick();
-                      setForm({ ...form, looking_for: opt.value });
-                    }}
-                    className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-mono transition-all cursor-pointer ${
-                      form.looking_for === opt.value
-                        ? 'bg-[var(--magenta)] text-white font-bold shadow-md shadow-[var(--magenta)]/30 border border-[var(--magenta)]'
-                        : 'bg-white/[0.04] text-[var(--text-secondary)] hover:text-white border border-[var(--line)]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label className="meta-label text-[10px] block mb-2 text-[#0077b5] font-bold">
-              04 // OFFICIAL LINKEDIN URL (CAREER & INTELLECT)
-            </label>
-            <input
-              required
-              value={form.linkedin}
-              onChange={e => setForm({ ...form, linkedin: e.target.value })}
-              placeholder="https://www.linkedin.com/in/username/"
-              className="w-full p-4 rounded-xl bg-white/[0.04] border border-[var(--line)] text-white placeholder-[var(--text-placeholder)] focus:border-[var(--violet)] outline-none font-mono text-xs transition-colors"
-            />
-          </div>
-
-          <div>
-            <label className="meta-label text-[10px] block mb-2 text-[var(--pink)] font-bold">
-              05 // PUBLIC INSTAGRAM URL (LIFESTYLE & RITUALS)
-            </label>
-            <input
-              required
-              value={form.instagram}
-              onChange={e => setForm({ ...form, instagram: e.target.value })}
-              placeholder="https://www.instagram.com/username/"
-              className="w-full p-4 rounded-xl bg-white/[0.04] border border-[var(--line)] text-white placeholder-[var(--text-placeholder)] focus:border-[var(--violet)] outline-none font-mono text-xs transition-colors"
-            />
-          </div>
-
-          {errorMsg && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-mono text-rose-300 flex items-center gap-2">
-              <AlertCircle size={14} />
-              <span>{errorMsg}</span>
+          {failure && (
+            <div role="alert" className="rounded-xl border border-rose-400/40 bg-rose-400/10 p-4 text-sm text-rose-100">
+              <p>{failure}</p>
             </div>
           )}
 
-          <button
-            type="submit"
-            className="w-full py-4 rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] !text-white font-mono text-xs font-bold uppercase tracking-wider shadow-xl hover:opacity-95 transition-opacity cursor-pointer mt-4"
-          >
-            INITIALIZE DUAL-SOURCE INGESTION →
-          </button>
+          <div className="flex gap-3 pt-2">
+            {step === 0 ? (
+              <Link href="/field/" className="btn btn-ghost">Cancel</Link>
+            ) : (
+              <button type="button" onClick={() => goTo(step - 1)} className="btn btn-ghost"><ArrowLeft size={14} aria-hidden="true" /> Back</button>
+            )}
+            <button type="submit" disabled={step === 1 && Boolean(duplicate)} className="btn btn-primary flex-1">
+              {step === 2 ? 'Create agent' : <>Continue <ArrowRight size={14} aria-hidden="true" /></>}
+            </button>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">Agents are kept in this browser only. Only add someone who is happy to be here.</p>
         </form>
-      ) : (
-        /* Real Vertical Stage Rail */
-        <div className="card-panel-elevated p-8 sm:p-10 border border-[var(--violet)]/40 space-y-8 animate-fade-in">
-          <div className="meta-label text-[var(--violet)]">INGESTION PIPELINE IN PROGRESS</div>
-
-          {/* Vertical Rail */}
-          <div className="space-y-6">
-            {STAGES.map((stg, idx) => {
-              const isPast = idx < currentStageIdx;
-              const isCurrent = idx === currentStageIdx;
-
-              return (
-                <div key={stg.key} className="flex items-start gap-4">
-                  <div className="flex flex-col items-center">
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-[10px] transition-all ${
-                      isPast
-                        ? 'bg-[var(--magenta)] text-white'
-                        : isCurrent
-                        ? 'bg-[var(--violet)] text-white shadow-[0_0_15px_var(--violet)] animate-pulse'
-                        : 'bg-white/5 border border-white/10 text-white/20'
-                    }`}>
-                      {isPast ? <Check size={12} /> : isCurrent ? <Loader2 size={12} className="animate-spin" /> : idx + 1}
-                    </div>
-                    {idx < STAGES.length - 1 && <div className="w-px h-8 bg-white/10 my-1" />}
-                  </div>
-
-                  <div className="pt-0.5 min-w-0">
-                    <div className={`meta-label text-[10px] ${
-                      isCurrent ? 'text-[var(--violet)] font-bold' : isPast ? 'text-white' : 'text-[var(--text-disabled)]'
-                    }`}>
-                      {stg.label}
-                    </div>
-                    <div className="body-text text-xs text-[var(--text-secondary)] mt-0.5">
-                      {stg.detail}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Live Extracted Signals Stream */}
-          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-2 font-mono text-xs">
-            <div className="meta-label text-[9px] text-[var(--text-secondary)]">REAL-TIME EXTRACTED STREAM:</div>
-            {extractedItems.map((item, i) => (
-              <div key={i} className="text-white text-[11px] animate-fade-in flex items-center gap-2">
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       )}
     </div>
   );

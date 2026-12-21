@@ -1,5 +1,7 @@
-import RankingsClient from './[id]/RankingsClient';
+import RankingsIndex from './RankingsIndex';
+
+export const metadata = { title: 'Matches | Matchroom' };
 
 export default function Page() {
-  return <RankingsClient id="1" />;
+  return <RankingsIndex />;
 }

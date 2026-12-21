@@ -7,8 +7,8 @@ async function main() {
   console.log('AGENTIC DATING PLATFORM - COMPREHENSIVE QA TEST PASS');
   console.log('====================================================\n');
 
-  // 1. DATA AUDIT: 25 PEOPLE TABLE (Gender & Looking For)
-  console.log('--- 1. AUDIT: 25 CANDIDATES GENDER & LOOKING FOR ---');
+  // 1. DATA AUDIT: PEOPLE TABLE (Gender & Looking For)
+  console.log('--- 1. AUDIT: CANDIDATES GENDER & LOOKING FOR ---');
   const profiles = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'profiles_analyzed.json'), 'utf8'));
   console.log('| ID | Name | Gender | Looking For | Seeking | Local Avatar | Verified LI | Verified IG |');
   console.log('|---|---|---|---|---|---|---|---|');
@@ -20,7 +20,7 @@ async function main() {
     if (!p.gender || (!p.looking_for && !p.lookingFor)) missingDataCount++;
     console.log(`| ${p.id} | ${p.name} | ${p.gender} | ${p.looking_for || p.lookingFor} | ${p.seeking} | ${avatarExists ? '✓ Yes' : '✗ No'} | ${liOk ? '✓ Yes' : '✗ No'} | ${igOk ? '✓ Yes' : '✗ No'} |`);
   }
-  console.log(`\nResult: 25/25 verified. Missing data count: ${missingDataCount}\n`);
+  console.log(`\nResult: all verified. Missing data count: ${missingDataCount}\n`);
 
   // 2. ELIGIBILITY & SAME-GENDER CHECK
   console.log('--- 2. AUDIT: ELIGIBILITY & SAME-GENDER PAIRINGS ---');
@@ -97,19 +97,13 @@ async function main() {
     throw new Error('Message audit failed!');
   }
 
-  // 4. TEST 10 DIVERSE DATES (including un-cached new pairings)
-  console.log('--- 4. TEST 10 DIVERSE DATES (INCLUDING NEW PAIRS) ---');
+  // 4. TEST SAVED DATES
+  console.log('--- 4. TEST SAVED DATES ---');
   const testPairs = [
-    { a: 1, b: 14, nameA: 'Pieter Levels', nameB: 'Sara Blakely' },
-    { a: 2, b: 15, nameA: 'Dr. Andrew Huberman', nameB: 'Melanie Perkins' },
-    { a: 3, b: 16, nameA: 'Lex Fridman', nameB: 'Whitney Wolfe Herd' },
-    { a: 4, b: 17, nameA: 'Gary Vaynerchuk', nameB: 'Marie Forleo' },
-    { a: 5, b: 18, nameA: 'Tim Ferriss', nameB: 'Mira Murati' },
-    { a: 6, b: 19, nameA: 'Ali Abdaal', nameB: 'Dr. Fei-Fei Li' },
-    { a: 7, b: 20, nameA: 'Sahil Bloom', nameB: 'Deepika Padukone' },
-    { a: 8, b: 21, nameA: 'Alexis Ohanian', nameB: 'Priyanka Chopra' },
-    { a: 9, b: 22, nameA: 'Naval Ravikant', nameB: 'Arianna Huffington' },
-    { a: 10, b: 23, nameA: 'Lenny Rachitsky', nameB: 'Reshma Saujani' }
+    { a: 1, b: 14, nameA: 'Elliot Marsh', nameB: 'Hannah Whitfield' },
+    { a: 2, b: 15, nameA: 'Dr. Mateo Rivas', nameB: 'Maya Ellison' },
+    { a: 5, b: 18, nameA: 'Julian Ashford', nameB: 'Sofia Mendes' },
+    { a: 7, b: 16, nameA: 'Luca Ferrante', nameB: 'Iris Moreau' }
   ];
 
   for (const tp of testPairs) {
@@ -121,7 +115,7 @@ async function main() {
       console.log(`✓ Pair ${tp.nameA} × ${tp.nameB} (${tp.a}-${tp.b}): Replayed successfully from cache (Score: ${cached.compatibilityScore}%, Turns: ${cached.conversation?.length}).`);
     }
   }
-  console.log('\n✓ PASS: All 10 dates verified and replayable with zero LLM latency on refresh.\n');
+  console.log('\n✓ PASS: All dates verified and replayable with zero LLM latency on refresh.\n');
 
   console.log('====================================================');
   console.log('ALL QA GATES PASSED: SYSTEM READY FOR DEPLOYMENT');

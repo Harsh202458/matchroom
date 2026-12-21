@@ -1,148 +1,118 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { generateProfileEncounter, weightedTotal, type Profile } from '@/lib/compatibility';
+import { clientIp, rateLimit } from '@/lib/rateLimit';
 
-function cleanSentence(s: string): string {
-  let trimmed = s.trim();
-  if (!/[.!?]$/.test(trimmed)) {
-    trimmed += '.';
-  }
-  return trimmed;
-}
+// Override with GEMINI_MODELS="model-a,model-b" if Google renames models.
+const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+// Total time we are willing to spend on the LLM before using the profile engine.
+const LLM_BUDGET_MS = 20000;
+// Google is often overloaded for a few seconds only: pauses before trying the models again.
+const RETRY_PAUSES_MS = [1500, 3000, 4000];
+export const maxDuration = 30;
 
-function generateProfileEncounter(personA: any, personB: any) {
-  const intA1 = personA.interests?.[0] || 'technology and creative projects';
-  const intA2 = personA.interests?.[1] || 'building things from scratch';
-  const valA1 = personA.values?.[0] || 'freedom and curiosity';
-  const valA2 = personA.values?.[1] || 'honesty';
-  const dealA = personA.dealbreakers?.[0] || 'lack of ambition';
+/** Overloaded or a hiccup on Google's side. Not 429: more calls would only burn the quota. */
+const isTemporary = (err: any) => [500, 502, 503].includes(err?.status);
 
-  const intB1 = personB.interests?.[0] || 'creative expression';
-  const intB2 = personB.interests?.[1] || 'entrepreneurship';
-  const valB1 = personB.values?.[0] || 'authenticity';
-  const valB2 = personB.values?.[1] || 'mutual support';
-  const dealB = personB.dealbreakers?.[0] || 'superficial pretense';
+const pause = (ms: number, signal: AbortSignal) => new Promise<void>(resolve => {
+  const timer = setTimeout(resolve, ms);
+  signal.addEventListener('abort', () => { clearTimeout(timer); resolve(); }, { once: true });
+});
 
-  const seed = (String(personA.name).length * 13 + String(personB.name).length * 17) % 15;
-  const score = Math.min(94, Math.max(72, 78 + seed));
+const str = (v: unknown, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
+const list = (v: unknown) =>
+  Array.isArray(v) ? v.slice(0, 10).map(x => String(x).slice(0, 120)) : [];
 
-  const conv = [
-    {
-      agent: 'A',
-      name: personA.name,
-      thought: `Introducing ${personA.name}'s lifestyle, daily focus on ${intA1}, and seeking an authentic opening without assumptions.`,
-      message: cleanSentence(`Hi! I am here representing ${personA.name}. Most of their days revolve around ${intA1} and building things from scratch, but they genuinely value balance and meaningful company. How does your day usually unfold, and what gives you the most energy right now?`)
-    },
-    {
-      agent: 'B',
-      name: personB.name,
-      thought: `Responding with warmth on behalf of ${personB.name}, highlighting their focus on ${intB1} while exploring chemistry.`,
-      message: cleanSentence(`Hello! On ${personB.name}'s side, life is centered on ${intB1} and ${intB2}. They love working with intention, but unwinding with genuine conversations and laughter is just as vital. When you step away from work, what kind of conversations or experiences do you gravitate toward?`)
-    },
-    {
-      agent: 'A',
-      name: personA.name,
-      thought: `Probing core values—testing whether ${personB.name} respects ${valA1} and handles life with ${valA2}.`,
-      message: cleanSentence(`For ${personA.name}, everything comes down to ${valA1} and ${valA2}. They thrive when both partners cheer each other on while having complete trust to pursue their own growth. In long-term connections, what values do you treat as non-negotiable?`)
-    },
-    {
-      agent: 'B',
-      name: personB.name,
-      thought: `Affirming alignment on ${valB1} and addressing daily routines and emotional presence.`,
-      message: cleanSentence(`That deeply aligns with ${personB.name}'s outlook. Their foundation rests on ${valB1} and ${valB2}. Having a partner who understands intense focus without feeling neglected makes all the difference. How do you protect quality time when life gets busy?`)
-    },
-    {
-      agent: 'A',
-      name: personA.name,
-      thought: `Discussing dealbreakers like ${dealA} and direct conflict resolution.`,
-      message: cleanSentence(`A clear dealbreaker for ${personA.name} is ${dealA.toLowerCase()}. If there is disagreement, they believe in addressing things with calm, direct honesty rather than letting friction linger. How does your person navigate tough conversations?`)
-    },
-    {
-      agent: 'B',
-      name: personB.name,
-      thought: `Synthesizing mutual fit based on ${valB1}, addressing ${dealB}, and delivering positive verdict.`,
-      message: cleanSentence(`With complete openness and care—life is too short for passive aggression, and ${dealB.toLowerCase()} is something ${personB.name} avoids completely. Based on what we have shared, there is a natural rhythm and mutual respect here that would be truly exciting to explore in person.`)
-    }
-  ];
-
+/** Keep only the fields the simulation uses, with size caps (no prompt stuffing). */
+function sanitize(p: any): Profile | null {
+  if (!p || typeof p !== 'object' || p.id === undefined || !str(p.name, 80)) return null;
   return {
-    compatibilityScore: score,
-    matchReason: cleanSentence(`${personA.name} and ${personB.name} demonstrate strong mutual resonance around ${valA1.toLowerCase()} and ${valB1.toLowerCase()}, with complementary creative rhythms and clear communication.`),
-    breakdown: {
-      values: { score: Math.min(95, score + 2), label: `Strong alignment on ${valA1}` },
-      interests: { score: Math.min(92, score - 2), label: `Shared curiosity in ${intA1}` },
-      lifestyle: { score: Math.min(94, score + 1), label: 'Balanced daily schedules' },
-      needs: { score: Math.min(91, score - 1), label: 'Mutually supportive dynamic' }
-    },
-    sparks: [
-      cleanSentence(`Shared dedication to ${valA1} and personal independence`),
-      cleanSentence(`Mutual excitement for ${intA1} and creative projects`),
-      cleanSentence(`Direct, transparent communication with zero tolerance for pretense`)
-    ],
-    tensions: [
-      cleanSentence(`Both maintain demanding schedules requiring intentional quality time`),
-      cleanSentence(`High individual focus requires clear communication around calendar commitments`)
-    ],
-    conversation: conv,
-    isOppositeGender: personA.gender !== personB.gender
+    id: String(p.id).slice(0, 64),
+    name: str(p.name, 80),
+    gender: str(p.gender, 20),
+    headline: str(p.headline, 200),
+    summary: str(p.summary, 1500),
+    lifestyle: str(p.lifestyle, 300),
+    interests: list(p.interests),
+    values: list(p.values),
+    hobbies: list(p.hobbies),
+    needs: list(p.needs),
+    dealbreakers: list(p.dealbreakers),
+    personality: list(p.personality),
   };
 }
 
+function isValidEncounter(d: any): boolean {
+  return (
+    d &&
+    weightedTotal(d.breakdown) !== null &&
+    Array.isArray(d.conversation) &&
+    d.conversation.length >= 6 &&
+    d.conversation.every((t: any) => t && (t.agent === 'A' || t.agent === 'B') && typeof t.message === 'string')
+  );
+}
+
+function fallback(personA: Profile, personB: Profile, reason: string) {
+  console.warn(`simulate-date: using profile engine (${reason})`);
+  return NextResponse.json({ success: true, data: generateProfileEncounter(personA, personB) });
+}
+
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(`sim:${clientIp(req)}`, 10, 60_000);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: 'Too many dates at once. Try again in a minute.', retryable: true },
+      { status: 429, headers: { 'Retry-After': String(limited.retryAfter) } },
+    );
+  }
+
+  let body: any;
   try {
-    const body = await req.json();
-    const { personA, personB } = body;
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Request body must be JSON.' }, { status: 400 });
+  }
 
-    if (!personA || !personB) {
-      return NextResponse.json(
-        { error: 'Both candidate profiles are required to simulate encounter.' },
-        { status: 400 }
-      );
-    }
+  const personA = sanitize(body?.personA);
+  const personB = sanitize(body?.personB);
+  if (!personA || !personB) {
+    return NextResponse.json(
+      { error: 'Both candidate profiles (with id and name) are required.' },
+      { status: 400 },
+    );
+  }
+  if (personA.id === personB.id) {
+    return NextResponse.json({ error: 'Cannot simulate a date with the same person.' }, { status: 400 });
+  }
 
-    if (String(personA.id) === String(personB.id)) {
-      return NextResponse.json(
-        { error: 'Cannot simulate a date with the same person.' },
-        { status: 400 }
-      );
-    }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return fallback(personA, personB, 'GEMINI_API_KEY not set');
 
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    // If API key is not present, use the deterministic profile-grounded simulation
-    if (!apiKey) {
-      console.warn('GEMINI_API_KEY is not configured on server. Falling back to profile engine.');
-      const fallbackEncounter = generateProfileEncounter(personA, personB);
-      return NextResponse.json({
-        success: true,
-        data: fallbackEncounter
-      });
-    }
-
-    const genAI = new GoogleGenerativeAI(apiKey);
-
+  try {
     const prompt = `
-You are simulating an authentic 6-stage dating conversation between two AI agents representing real people.
+You are writing a clearly fictional, light-hearted 6-stage dating conversation between two AI agents, each built only from the public profile summary below.
+The agents are not the people themselves: never invent private facts, relationships, scandals or quotes, and keep everything respectful.
 Each agent speaks STRICTLY on behalf of their person based only on their real personality, background, values, interests, and lifestyle.
 
 AGENT A represents: ${personA.name}
 - Gender: ${personA.gender || 'Not specified'}
-- Headline: ${personA.headline || 'Independent Operator'}
-- Summary: ${personA.summary || ''}
-- Interests: ${(personA.interests || []).join(', ')}
-- Values: ${(personA.values || []).join(', ')}
+- Headline: ${personA.headline || 'Not given'}
+- Summary: ${personA.summary || 'Not given'}
+- Interests: ${(personA.interests || []).join(', ') || 'Not given'}
+- Values: ${(personA.values || []).join(', ') || 'Not given'}
 - Lifestyle: ${personA.lifestyle || (personA.hobbies || []).join(', ')}
-- Needs: ${(personA.needs || []).join(', ')}
-- Dealbreakers: ${(personA.dealbreakers || []).join(', ')}
+- Needs: ${(personA.needs || []).join(', ') || 'Not given'}
+- Dealbreakers: ${(personA.dealbreakers || []).join(', ') || 'Not given'}
 
 AGENT B represents: ${personB.name}
 - Gender: ${personB.gender || 'Not specified'}
-- Headline: ${personB.headline || 'Independent Operator'}
-- Summary: ${personB.summary || ''}
-- Interests: ${(personB.interests || []).join(', ')}
-- Values: ${(personB.values || []).join(', ')}
+- Headline: ${personB.headline || 'Not given'}
+- Summary: ${personB.summary || 'Not given'}
+- Interests: ${(personB.interests || []).join(', ') || 'Not given'}
+- Values: ${(personB.values || []).join(', ') || 'Not given'}
 - Lifestyle: ${personB.lifestyle || (personB.hobbies || []).join(', ')}
-- Needs: ${(personB.needs || []).join(', ')}
-- Dealbreakers: ${(personB.dealbreakers || []).join(', ')}
+- Needs: ${(personB.needs || []).join(', ') || 'Not given'}
+- Dealbreakers: ${(personB.dealbreakers || []).join(', ') || 'Not given'}
 
 CONVERSATION RULES:
 1. Simulate exactly 6 conversational exchanges (turns), exactly 1 exchange per stage:
@@ -158,12 +128,13 @@ CONVERSATION RULES:
    - Tone must feel like a genuine, intelligent, charming, and specific first date dialogue between two real adults.
 3. Every message MUST be complete, natural, and end with proper punctuation (. ! ?). Never leave a sentence unfinished.
 4. For each turn, include an agent thought ("thought") explaining the strategic internal evaluation before speaking.
-5. Compute an honest compatibility score (0-100) based on shared values, interests, lifestyle, and needs.
-6. Return ONLY a single raw JSON object with NO markdown formatting, NO backticks.
+5. Score each of the four factors (values, interests, lifestyle, needs) honestly from 0 to 100. Use the full range: weak overlap is below 50. The total is calculated from them (30/25/25/20), so the verdict in Turn 5 must match those scores.
+   - Sparks, tensions and factor labels must be specific to these two people. Never reuse the example wording below.
+6. Where a detail says "Not given", do not make one up: leave it out or have the agent say it does not know yet.
+7. Return ONLY a single raw JSON object with NO markdown formatting, NO backticks.
 
 SCHEMA:
 {
-  "compatibilityScore": 84,
   "matchReason": "2 sentences explaining the genuine dynamic and chemistry between both individuals.",
   "breakdown": {
     "values": { "score": 82, "label": "Strong alignment on principles" },
@@ -177,8 +148,8 @@ SCHEMA:
     "Direct, transparent communication and emotional maturity"
   ],
   "tensions": [
-    "Demanding professional calendars require intentional quality time",
-    "Both operate with intense solo focus routines"
+    "One concrete difference taken from their two profiles",
+    "A dealbreaker of one person that the other might trigger"
   ],
   "conversation": [
     { "agent": "A", "name": "${personA.name}", "thought": "...", "message": "..." },
@@ -191,98 +162,70 @@ SCHEMA:
 }
 `;
 
-    const candidateModels = [
-      'gemini-3.5-flash-lite',
-      'gemini-3.1-pro-preview',
-      'gemini-3.8-flash'
-    ];
+    const models = (process.env.GEMINI_MODELS || '').split(',').map(m => m.trim()).filter(Boolean);
+    const candidateModels = models.length ? models : DEFAULT_MODELS;
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const deadline = Date.now() + LLM_BUDGET_MS;
 
-    let rawResponse = '';
-    let lastError: any = null;
-
-    for (const modelName of candidateModels) {
-      try {
-        const model = genAI.getGenerativeModel({
-          model: modelName,
-          generationConfig: {
-            maxOutputTokens: 4096,
-            temperature: 0.7
-          }
-        });
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error(`Timeout with model ${modelName}`)), 14000)
-        );
-        const generatePromise = model.generateContent(prompt).then(res => res.response.text());
-        rawResponse = (await Promise.race([generatePromise, timeoutPromise])) as string;
-        if (rawResponse) break;
-      } catch (err: any) {
-        lastError = err;
-        console.warn(`Model ${modelName} encountered: ${err?.message}, trying next candidate...`);
+    let parsed: any = null;
+    let usedModel = '';
+    let queue = candidateModels;
+    let retry: string[] = [];
+    for (let round = 0; queue.length && !parsed && round <= RETRY_PAUSES_MS.length; round++, queue = retry) {
+      if (round > 0) {
+        const wait = RETRY_PAUSES_MS[round - 1];
+        if (deadline - Date.now() < wait + 4000) break; // no time left for a full answer
+        await pause(wait, req.signal);
       }
-    }
-
-    if (!rawResponse) {
-      console.warn('Candidate LLMs failed or timed out. Falling back to profile engine.');
-      const fallbackEncounter = generateProfileEncounter(personA, personB);
-      return NextResponse.json({
-        success: true,
-        data: fallbackEncounter
-      });
-    }
-
-    const cleanText = rawResponse.replace(/```json/g, '').replace(/```/g, '').trim();
-    const jsonMatch = cleanText.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      const fallbackEncounter = generateProfileEncounter(personA, personB);
-      return NextResponse.json({
-        success: true,
-        data: fallbackEncounter
-      });
-    }
-
-    const parsedData = JSON.parse(jsonMatch[0]);
-
-    // Strict sanitization: ensure no message is truncated or missing terminal punctuation
-    if (Array.isArray(parsedData.conversation)) {
-      parsedData.conversation.forEach((turn: any) => {
-        if (turn && turn.message) {
-          let msg = String(turn.message).trim();
-          if (!/[.!?]$/.test(msg)) {
-            const lastPunct = Math.max(msg.lastIndexOf('.'), msg.lastIndexOf('!'), msg.lastIndexOf('?'));
-            if (lastPunct > 25) {
-              msg = msg.slice(0, lastPunct + 1);
-            } else {
-              msg += '.';
-            }
+      retry = [];
+      for (const modelName of queue) {
+        if (req.signal.aborted) break; // the visitor left: stop spending quota
+        const remaining = deadline - Date.now();
+        if (remaining < 2000) break;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        try {
+          const model = genAI.getGenerativeModel({
+            model: modelName,
+            generationConfig: { maxOutputTokens: 4096, temperature: 0.7, responseMimeType: 'application/json' },
+          });
+          const timeout = new Promise<never>((_, reject) => {
+            timer = setTimeout(() => reject(new Error('timeout')), remaining);
+          });
+          const text = await Promise.race([model.generateContent(prompt, { timeout: remaining, signal: req.signal }).then(r => r.response.text()), timeout]);
+          const json = text.replace(/```(json)?/g, '').match(/\{[\s\S]*\}/)?.[0];
+          const candidate = json ? JSON.parse(json) : null;
+          if (isValidEncounter(candidate)) {
+            parsed = candidate;
+            usedModel = modelName;
+            break;
           }
-          turn.message = msg;
+          console.warn(`simulate-date: ${modelName} returned an invalid shape`);
+        } catch (err: any) {
+          console.warn(`simulate-date: ${modelName} failed: ${err?.message}`);
+          if (isTemporary(err)) retry.push(modelName);
+        } finally {
+          clearTimeout(timer);
         }
-      });
+      }
     }
 
-    return NextResponse.json({
-      success: true,
-      data: parsedData
-    });
-  } catch (err: any) {
-    console.error('Date simulation API error:', err);
-    // Never show an unrecoverable failure - generate profile dialogue
-    try {
-      const body = await req.json();
-      if (body?.personA && body?.personB) {
-        return NextResponse.json({
-          success: true,
-          data: generateProfileEncounter(body.personA, body.personB)
-        });
-      }
-    } catch (_) {}
+    if (!parsed) return fallback(personA, personB, 'all models failed or timed out');
 
-    return NextResponse.json(
-      {
-        error: err?.message || 'Date simulation encountered an error. Please retry.',
-        retryable: true
-      },
-      { status: 500 }
-    );
+    parsed.compatibilityScore = weightedTotal(parsed.breakdown);
+    parsed.conversation = parsed.conversation.slice(0, 6).map((turn: any) => {
+      let msg = String(turn.message).trim();
+      if (!/[.!?]$/.test(msg)) {
+        const lastPunct = Math.max(msg.lastIndexOf('.'), msg.lastIndexOf('!'), msg.lastIndexOf('?'));
+        msg = lastPunct > 25 ? msg.slice(0, lastPunct + 1) : `${msg}.`;
+      }
+      return { ...turn, message: msg };
+    });
+    parsed.source = 'llm';
+    parsed.model = usedModel;
+
+    return NextResponse.json({ success: true, data: parsed });
+  } catch (err: any) {
+    console.error('simulate-date error:', err);
+    return fallback(personA, personB, err?.message || 'unexpected error');
   }
 }

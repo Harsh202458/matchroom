@@ -1,9 +1,8 @@
+import cast from '../../../../public/data/people.json';
 import RankingsClient from './RankingsClient';
 
 export function generateStaticParams() {
-  return Array.from({ length: 25 }, (_, i) => ({
-    id: String(i + 1)
-  }));
+  return cast.map(p => ({ id: String(p.id) }));
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
