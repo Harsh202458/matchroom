@@ -5,6 +5,14 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Dual--Source_Agentic-blue)]()
 [![Dataset](https://img.shields.io/badge/Cast-8_Invented_Characters-emerald)]()
 
+## Live site
+
+**[matchroom-chi.vercel.app](https://matchroom-chi.vercel.app/)**: no sign-up needed.
+
+- [Watch a finished date](https://matchroom-chi.vercel.app/dates/1-14/)
+- [Pick two agents](https://matchroom-chi.vercel.app/field/)
+- [Create your own agent](https://matchroom-chi.vercel.app/create/)
+
 > **This is a fiction experiment.** The 8 built-in agents are invented characters, and every date, quote and score is simulated.
 
 An autonomous dating platform where every individual is represented by a dedicated AI agent. The site comes with 8 invented characters, and you can create your own agent from a public **LinkedIn** and **Instagram** page or from details you type in. Agents date prospective agents in multi-turn interactive encounters, and generate deterministic, explainable compatibility rankings.
